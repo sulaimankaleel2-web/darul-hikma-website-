@@ -1,0 +1,518 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Darul Hikma</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+/* Direction: soft app layout. Light canvas, large rounded white cards, pastel icon tiles. Home = greeting, four stat cards, module grid. Every screen has a fixed bottom tab bar and a light sticky header with a round back button. */
+:root{--bg:#e2f3ea;--card:#fff;--fg:#14201a;--mut:#6c7973;--bd:#ebeeeb;--bd2:#d9dfda;--soft:#eaf3ee;--pri:#17624a;--pri-h:#0f4c39;--on-pri:#fff;--gold:#b88f35;--danger:#c23b32;--nav:#fff;--shadow:0 2px 14px rgba(20,32,26,.06);--blu-b:#e6f0fd;--blu-f:#2f6fd6;--grn-b:#f1fbf5;--grn-f:#1b9a68;--amb-b:#fdf0dc;--amb-f:#d98a1d;--vio-b:#efe9fb;--vio-f:#7a4fd6;--ind-b:#e9ebfb;--ind-f:#4f57d6;--tea-b:#dff5f3;--tea-f:#0f9a8e;--ros-b:#fde8ec;--ros-f:#d4435d;--sla-b:#eceff3;--sla-f:#586678;color-scheme:light}
+
+*{box-sizing:border-box}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 70px)}
+body{margin:0;background:radial-gradient(520px 320px at 0 0,#b7e6cd 0,transparent 72%),radial-gradient(460px 340px at 100% 10%,#c6ecd9 0,transparent 72%),radial-gradient(560px 380px at 50% 100%,#d3eedd 0,transparent 72%),var(--bg);background-attachment:fixed;color:var(--fg);font:14px/1.5 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+button{font:inherit;cursor:pointer}
+main{max-width:560px;margin:0 auto;padding:10px max(20px,env(safe-area-inset-right,0px)) 104px max(20px,env(safe-area-inset-left,0px))}
+.shell{max-width:560px;margin:0 auto}
+
+/* Pastel colour pairs */
+.c-blu{background:var(--blu-b);color:var(--blu-f)}.c-grn{background:var(--grn-b);color:var(--grn-f)}.c-amb{background:var(--amb-b);color:var(--amb-f)}.c-vio{background:var(--vio-b);color:var(--vio-f)}
+.c-ind{background:var(--ind-b);color:var(--ind-f)}.c-tea{background:var(--tea-b);color:var(--tea-f)}.c-ros{background:var(--ros-b);color:var(--ros-f)}.c-sla{background:var(--sla-b);color:var(--sla-f)}
+
+/* Home */
+.home{padding-top:14px}
+.hrow{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
+.chip2{display:flex;align-items:center;gap:10px;min-width:0;background:var(--card);padding:7px 16px 7px 7px;border-radius:999px;box-shadow:var(--shadow)}
+.chip2 .lg{width:36px;height:36px;border-radius:50%;background:var(--soft);display:grid;place-items:center;flex:none}
+.chip2 small{display:block;font-size:11px;color:var(--mut);line-height:1.2}
+.chip2 b{display:block;font-size:15px;line-height:1.3;font-weight:600}
+.acct{position:relative;flex:none}
+.avt{width:42px;height:42px;border-radius:50%;border:0;background:var(--pri);color:var(--on-pri);font-weight:700;font-size:16px;box-shadow:var(--shadow)}
+.um{position:absolute;right:0;top:50px;z-index:12;width:240px;max-width:calc(100vw - 32px);background:var(--card);border:1px solid var(--bd);border-radius:16px;box-shadow:0 14px 36px rgba(0,0,0,.2);padding:14px}
+.um div{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-bottom:10px}
+.greet{font-size:30px;line-height:1.15;font-weight:700;letter-spacing:-.02em;margin:0 0 6px;text-wrap:balance}
+.sub{color:var(--mut);font-size:17px;margin:0 0 24px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:22px}
+.stat{display:flex;flex-direction:column;align-items:flex-start;gap:8px;text-align:left;padding:12px 14px;border:0;border-radius:18px;box-shadow:var(--shadow);min-width:0}
+.si{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:rgba(255,255,255,.75)}
+.si svg{width:20px;height:20px}
+.stat b{font-size:24px;line-height:1;font-weight:700;letter-spacing:-.02em;color:var(--fg)}
+.stat .l{color:var(--fg);opacity:.72;font-size:13px;margin-top:-4px}
+.h2{font-size:19px;font-weight:700;margin:0 0 14px;letter-spacing:-.01em}
+.mods{display:grid;grid-template-columns:repeat(4,1fr);gap:16px 8px}
+.mod{display:flex;flex-direction:column;align-items:center;gap:7px;background:none;border:0;color:var(--fg);font-size:12px;font-weight:500;padding:0;min-width:0}
+.mi{width:52px;height:52px;border-radius:18px;display:grid;place-items:center;transition:transform .15s}
+.mi svg{width:24px;height:24px}
+.mod:active .mi,.stat:active{transform:scale(.97)}
+
+/* Section header */
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:rgba(226,243,234,.9);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.bar .shell{display:flex;align-items:center;gap:12px;padding:10px max(20px,env(safe-area-inset-right,0px)) 6px max(20px,env(safe-area-inset-left,0px))}
+.bk{width:40px;height:40px;border-radius:50%;border:0;background:var(--card);box-shadow:var(--shadow);color:var(--fg);display:grid;place-items:center;flex:none}
+.bt{min-width:0}.bt b{display:block;font-size:18px;font-weight:700;letter-spacing:-.01em;line-height:1.2}.bt .mut{display:block}
+
+/* Bottom tab bar */
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--nav);border-radius:22px 22px 0 0;box-shadow:0 -6px 26px rgba(20,32,26,.09);padding:10px max(8px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(8px,env(safe-area-inset-left,0px))}
+.tabs{max-width:560px;margin:0 auto;display:flex}
+.tabs button{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:4px;background:none;border:0;color:var(--mut);font-size:11px;font-weight:500;padding:0}
+.tp{width:46px;height:32px;border-radius:16px;display:grid;place-items:center}
+.tp svg{width:22px;height:22px}
+.tabs button.on{color:var(--pri);font-weight:600}.tabs button.on .tp{background:var(--soft)}
+
+/* Cards and type */
+.card{background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:16px;margin-bottom:12px;box-shadow:var(--shadow)}
+.card p{margin:0 0 10px}.card p:last-child{margin-bottom:0}
+h3{margin:0 0 12px;font-size:16px;font-weight:600;letter-spacing:-.005em}
+.mut{color:var(--mut);font-size:13px}
+.tag{display:inline-block;padding:3px 10px;border-radius:999px;background:var(--soft);color:var(--pri);font-size:11.5px;font-weight:600}
+
+/* Forms */
+label{display:block;font-size:12px;font-weight:500;color:var(--mut);margin:10px 0 4px}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+input:not([type=checkbox]):not([type=radio]),select,textarea{width:100%;min-height:42px;padding:9px 12px;border:1px solid var(--bd2);border-radius:12px;background:var(--card);color:var(--fg);font:inherit}
+input[type=checkbox],input[type=radio]{width:18px;height:18px;accent-color:var(--pri);flex:none;margin:0}
+input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--pri);outline-offset:0;border-color:var(--pri)}
+button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+button.b{display:inline-flex;align-items:center;justify-content:center;gap:6px;background:var(--pri);color:var(--on-pri);border:0;padding:10px 18px;min-height:44px;border-radius:12px;font-weight:600;margin-top:12px;transition:background .15s}
+button.b:hover{background:var(--pri-h)}
+button.s{background:transparent;border:1px solid var(--bd2);color:var(--fg);padding:5px 12px;min-height:34px;border-radius:10px;font-size:13px;font-weight:500;transition:background .15s}
+button.s:hover{background:var(--soft)}
+button.s.d{color:var(--danger)}
+button:disabled{opacity:.45;cursor:not-allowed}
+button.b:disabled:hover{background:var(--pri)}
+
+/* Rows and lists */
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 0}
+.row:has(>input){justify-content:flex-start}
+.row input:not([type=checkbox]):not([type=radio]){width:auto;flex:1;min-width:0}
+label.row{font-size:13.5px;font-weight:400;color:var(--fg)}
+.card>.row{padding:9px 0}
+.card>.row+.row{border-top:1px solid var(--bd)}
+.tap{cursor:pointer;padding:14px 4px;border-bottom:1px solid var(--bd)}
+.tap:last-child{border-bottom:0}
+.tap:hover{background:var(--soft)}
+.tap>span:last-child{color:var(--mut)}
+.rkb{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--soft);color:var(--mut);font-size:12px;font-weight:700;margin-right:6px}
+.rkb.r1{background:#d8b254;color:#1d1503}.rkb.r2{background:#cfd7d2;color:#1c2420}.rkb.r3{background:#d59b6b;color:#241406}
+
+/* Student cards */
+.sg{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin-bottom:12px}
+.sg .card{margin:0;display:flex;flex-direction:column;gap:8px}
+.sg .card .mut{line-height:1.55}
+.sg .card>.s{margin-top:auto;align-self:flex-start}
+.av{width:44px;height:44px;border-radius:50%;background:var(--soft);color:var(--pri);display:grid;place-items:center;font-weight:700;font-size:17px;flex:none}
+.meter{height:7px;border-radius:7px;background:var(--bd);overflow:hidden}
+.meter i{display:block;height:100%;background:var(--pri);border-radius:7px}
+
+/* Tables: real tables on wide screens, stacked rows on phones */
+.t{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}
+td,th{padding:10px 12px;border-bottom:1px solid var(--bd);text-align:left;vertical-align:top}
+th{font-size:11.5px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--mut);background:var(--soft)}
+tr:last-child td{border-bottom:0}
+@media(max-width:600px){.t table,.t tbody,.t tr,.t td{display:block;width:auto}.t tr:has(th){display:none}.t tr{background:var(--soft);border:0;border-radius:12px;padding:8px 12px;margin-bottom:8px}.t td{border:0;padding:2px 0}.t td:first-child{font-weight:600}}
+@media(max-width:480px){.g{grid-template-columns:1fr}}
+@media(max-width:360px){.mods{gap:14px 4px}.mi{width:46px;height:46px;border-radius:16px}}
+
+/* Reports */
+div#rep:not(.card){line-height:1.75;font-size:14px}
+#rep h3{font-size:17px;padding-bottom:10px;margin-bottom:12px;border-bottom:2px solid var(--gold)}
+
+/* Login */
+.scene{min-height:calc(100vh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));display:flex;align-items:center;justify-content:center;padding:24px 16px;position:relative;overflow:hidden;background:linear-gradient(170deg,#12402f 0,#1a5a43 55%,#0c3024)}
+.scene::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Cg fill='none' stroke='%23e3c46b' stroke-opacity='.14' stroke-width='1'%3E%3Crect x='18' y='18' width='44' height='44'/%3E%3Crect x='18' y='18' width='44' height='44' transform='rotate(45 40 40)'/%3E%3Ccircle cx='40' cy='40' r='10'/%3E%3C/g%3E%3C/svg%3E")}
+.sky{position:absolute;left:0;right:0;bottom:0;width:100%;height:34vh;max-height:260px}
+.moon{position:absolute;top:5%;right:8%;width:90px}
+#login{max-width:380px;width:100%;margin:0;position:relative;z-index:1;--card:#fff;--fg:#16231d;--bg:#f1f4f1;--bd:#dce3dd;--bd2:#c5cfc7;--mut:#5a6962;--pri:#17624a;--pri-h:#0f4c39;--on-pri:#fff;--soft:#e7efe9;color-scheme:light;color:var(--fg);background:#fff;padding:22px;border-radius:16px;border:1px solid rgba(255,255,255,.5);border-top:4px solid #b88f35;box-shadow:0 18px 50px rgba(0,0,0,.45)}
+#login h3{text-align:center;color:var(--pri);font-size:20px}
+#who{text-align:center}
+.hero{text-align:center;background:radial-gradient(circle at 50% 0,#2a8a60,#124032);margin:-22px -22px 18px;padding:22px 12px 16px;border-radius:12px 12px 0 0;color:#fff}
+.bis{font-family:Amiri,"Scheherazade New",serif;font-size:26px;margin-top:8px;color:#f1deaa;direction:rtl}
+.hero small{display:block;margin-top:6px;font-size:11px;opacity:.85;letter-spacing:.12em;text-transform:uppercase}
+
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media print{body *{visibility:hidden}#rep,#rep *{visibility:visible}#rep{position:absolute;top:0;left:0;width:100%;background:#fff!important;color:#000!important}#rep:not(.cl) *{color:#000!important}.cl,.cl *{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+.hr{width:100%;border-collapse:collapse;font-size:12.5px;margin:8px 0}.hr th,.hr td{padding:6px 4px;border-bottom:1px solid var(--bd);text-align:left;vertical-align:top}.hr th{color:var(--mut);font-weight:600}.hr tr.lv td{background:var(--amb-b);color:var(--amb-f);font-weight:600}.prz{font-size:11.5px;color:var(--gold);font-weight:600}.hrw{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:8px 0}.hrw .hr{min-width:620px;margin:0}.hr td:first-child,.hr th:first-child{white-space:nowrap;padding-right:10px}@media print{.hrw{overflow:visible}.hrw .hr{min-width:0}}.hd0{text-align:center;margin:0 0 10px}.hd0 b{display:block;font-size:17px}
+</style>
+
+<style>.rkt{width:100%;border-collapse:collapse;border:2px solid #000;font-size:13px;line-height:1.35;color:#000;background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}.rkt th,.rkt td{border:1px solid #888;padding:8px 4px;text-align:center}.rkt thead tr:nth-child(2) th{background:#bdbdbd;font-weight:500;border:1px solid #000;border-bottom:2px solid #000}.rkt .rkh{background:#fff;border:0;border-bottom:2px solid #000;padding:12px 6px}.rkh b{display:block;font-size:15px;letter-spacing:.2px}.rkh span{display:block;font:12px ui-monospace,Menlo,monospace;margin-top:4px;font-weight:400}.rkt td:first-child{background:#bdbdbd;font-weight:700;border-right:1px solid #000}.rkt td:nth-child(2){border-right:1px solid #000}.rkt small{display:block;color:#444;font-size:11px}#rep{padding:8px}@media print{@page{size:A4;margin:12mm}#rep{padding:0;border:0;box-shadow:none}.rkt{font-size:12.5px}.rkt td,.rkt th{padding:7px 4px}}</style>
+<style>.mrk{text-align:center;margin-bottom:8px}.mrk b{display:block;font-size:15px;letter-spacing:.2px}.mrk span{display:block;font:12px ui-monospace,Menlo,monospace;margin-top:3px}.mri{font-size:13px;line-height:1.5;margin:6px 0}
+.mrt{width:100%;table-layout:fixed;border-collapse:collapse;border:2px solid #000;font-size:10.5px;line-height:1.3;color:#000;background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.mrt col.c1{width:19%}.mrt col.c2{width:10%}.mrt col.c3{width:25%}.mrt col.c4{width:19%}.mrt col.c5{width:17%}.mrt th{overflow:hidden;overflow-wrap:anywhere}.mrt th[colspan="2"]{font-size:9px!important;letter-spacing:-.2px}.mrt td.at{overflow:hidden;white-space:nowrap}.mrt th{font-size:10px!important;padding:6px 1px!important}.mrt th{background:#d6d6d6;color:#000;text-transform:none;letter-spacing:0;font-size:11px;font-weight:700;text-align:center;padding:8px 3px;border:1px solid #000;border-bottom:2px solid #000}
+.mrt td{padding:4px 3px;overflow-wrap:anywhere;border:1px solid #555;vertical-align:middle;height:34px;color:#000}
+.mrt td.dt{white-space:nowrap;font-size:9.5px;border-right:2px solid #000;padding:4px 2px}.mrt td.dt b{font-weight:700}.mrt td.dt i{font-size:.85em}
+.mrt tr.lv td{background:#f1f1f1;font-style:italic;color:#444}.mrt tr.lv td.lvt{font-weight:700;text-align:center;font-size:12px;letter-spacing:.3px}.mrt td.at{text-align:center;font-weight:600;font-size:9px;padding:4px 0}.mrt td.at.ab{color:#b00020;background:#fdecec;font-size:13px}.mrt td.at.ok{color:#1b7a3d;font-size:13px}.mrt th.ah{font-size:8.5px!important;padding:6px 0!important;letter-spacing:0;overflow:hidden;white-space:nowrap}.mrt th.sh{font-size:9px!important;padding:3px 0!important;border-top:1px solid #000}.mrt tr.tt td{font-weight:700;background:#e6e6e6;border-top:2px solid #000}
+@media(max-width:600px){.mrt td.dt i{display:block}}
+@media print{.mrt{font-size:10.5px}.mrt td{padding:3px 4px;height:auto}.mrt th{font-size:13px;padding:5px 3px}}</style>
+<style>
+.card.flush{padding:0;gap:0;display:block;overflow:hidden}
+.cl{-webkit-print-color-adjust:exact;print-color-adjust:exact;background:#fff;color:#14201a}
+.b.pdf{background:linear-gradient(135deg,#17a2c9,#0b6fa3)}.b.wa{background:linear-gradient(135deg,#2bd16d,#118a45)}.b.pm{background:linear-gradient(135deg,#f59e0b,#d97706)}.b.both{background:linear-gradient(135deg,#7b3fe4,#5a2bb8)}.sv{display:flex;gap:8px;flex-wrap:wrap}
+.pl{display:inline-block;padding:3px 9px;border-radius:99px;font-size:10px;font-weight:700}.pl.bl{background:#d6ebff;color:#0a58a8}.pl.or{background:#ffe1b0;color:#a85a00}.pl.pu{background:#e4d8ff;color:#5a2bb8}.pl.gr{background:#dff5e6;color:#176b3a;font-size:12.5px;padding:5px 12px}.pl.rd{background:#ffe3e3;color:#b02525;font-size:12.5px;padding:5px 12px}.pl.nt{background:#eef0f2;color:#667;font-size:12px;padding:5px 12px}
+.crh{background:linear-gradient(135deg,#0b4f46,#13917a 70%,#1fb39a);padding:18px 14px 16px;text-align:center;color:#fff}.crb b{display:block;font-size:16px;letter-spacing:.3px;color:#fff}.crb span{display:block;margin-top:5px;font-size:12px;color:#e3fbf4;letter-spacing:.4px}.crb em{display:inline-block;margin-top:10px;font-style:normal;font-size:10.5px;font-weight:700;letter-spacing:.8px;background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.35);padding:5px 12px;border-radius:99px;color:#fff}
+.crs{padding:12px 14px 4px;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}.crs b{font-size:15px}.crs span{font-size:12.5px;color:#4a5a52}.crs .jz{background:#eaf4ff;color:#0a58a8;padding:2px 9px;border-radius:99px;font-weight:600;font-size:11.5px}
+.crw{padding:8px 10px}.cra{padding:8px 14px 14px;display:flex;gap:8px;flex-wrap:wrap}
+.crt{width:100%;table-layout:fixed;border-collapse:separate;border-spacing:0;border:1px solid #cfd9e6;border-radius:12px;overflow:hidden;font-size:10px;line-height:1.3;background:#fff}
+.crt th{padding:7px 2px;font-size:10.5px;font-weight:700;text-align:center;text-transform:none;letter-spacing:0;border-bottom:1px solid #cfd9e6;border-right:1px solid #e3e9f1;vertical-align:middle;overflow:hidden}
+.crt th.hd{background:#e5edfb;color:#1c3d7a}.crt th.ha{background:#eef2f7;color:#1c2b3a;font-size:8.5px;letter-spacing:-.3px}.crt th.sh{font-size:9px;padding:4px 0}.crt th.hs{background:#fff1d6;color:#d9780a}.crt th.hm{background:#f0e7ff;color:#7a3fd1}.crt th.ht{background:#d7f4fa;color:#0b93ad}
+.crt td{padding:4px 3px;border-bottom:1px solid #e6ebf2;border-right:1px solid #eef1f6;vertical-align:middle;text-align:center;overflow-wrap:anywhere}
+.crt td.dt{text-align:left;white-space:nowrap;font-size:9.5px}.crt td.dt i{display:block;font-size:.88em;color:#55616b}.crt td.at{padding:3px 1px}
+.bx{display:inline-block;width:20px;height:20px;line-height:18px;border-radius:6px;font-size:13px;font-weight:700;border:1px solid}
+.crt td.good{background:#eaf8ef}.crt td.good .bx{background:#d7f3e0;color:#1e9d57;border-color:#8ad3a8}.crt td.bad{background:#fdecec}.crt td.bad .bx{background:#ffdede;color:#e03131;border-color:#f3a0a0}
+.cp{padding:5px 4px;border-radius:7px;text-align:left;font-size:9.5px;line-height:1.3}.cp.sb{background:#fff4da;border:1px solid #f6dfa8}.cp.ms{background:#f1eaff;border:1px solid #dccdfa}.cp.th{background:#def5fa;border:1px solid #b9e6f0}
+.crt tr.lv td{background:#e8f5cf;font-style:italic;color:#4d6420;font-weight:700}.crt tr.lv td.lvt{text-align:center;font-size:12px}
+.crt tr.tt td{background:#0b5d4b;color:#fff;font-weight:700;padding:8px 3px;border:0}
+.rch{background:linear-gradient(120deg,#1e3a8a,#1465a8 50%,#13a086);padding:14px 12px;display:flex;align-items:center;gap:10px;color:#fff}.rch svg{flex:none}.rch b{display:block;font-size:14.5px;letter-spacing:.2px;line-height:1.25;color:#fff}.rch span{display:inline-block;margin-top:6px;background:linear-gradient(90deg,#f1d98a,#e0b858);color:#6b4a07;font-weight:600;font-size:10.5px;padding:4px 12px;border-radius:99px;letter-spacing:.3px}
+.rcw{padding:12px 10px 14px}
+.rkc{width:100%;table-layout:fixed;border-collapse:separate;border-spacing:0;border:1px solid #d3dae8;border-radius:12px;overflow:hidden;font-size:11px;background:#fff}
+.rkc th{color:#fff;padding:9px 2px;font-size:9.5px;font-weight:800;letter-spacing:0;text-transform:uppercase;text-align:center;line-height:1.25;vertical-align:middle;border-bottom:0}
+.rkc th:nth-child(1){background:#2f5be0;text-align:left;padding-left:8px}.rkc th:nth-child(2){background:#f47f5a}.rkc th:nth-child(3){background:#7b3fe4}.rkc th:nth-child(4){background:#17a2e8}.rkc th:nth-child(5){background:#12915f}
+.rkc td{padding:7px 2px;border-bottom:1px solid #e1e6f0;border-right:1px solid #e9edf5;text-align:center;vertical-align:middle}
+.rkc td.nm{font-weight:800;text-transform:uppercase;text-align:left;padding:8px;font-size:11px;background:linear-gradient(90deg,#f3f6fd,#fff);color:#14201a}
+.md{display:inline-block;margin-left:5px;padding:2px 6px;border-radius:99px;font-size:8.5px;font-weight:800;color:#fff;vertical-align:middle;text-transform:none}.md.m1{background:#e6a817}.md.m2{background:#9aa6b6}.md.m3{background:#c8773a}
+.bg{display:inline-block;min-width:42px;padding:5px 4px;border-radius:9px;color:#fff;font-weight:800;font-size:14px;line-height:1.05}.bg small{display:block;font-size:8.5px;font-weight:700;letter-spacing:.2px}.bg.or{background:#f1a734}.bg.gy{background:#9aa8bd}.bg.pu{background:#7b3fe4}.bg.sk{background:#1ea1ea}
+.at2 b{display:block;font-size:10.5px}.at2 .pc{display:inline-block;margin-top:3px;background:#12915f;color:#fff;padding:2px 9px;border-radius:99px;font-size:10.5px;font-weight:800}
+.rkc th{overflow:hidden}.rkc th:nth-child(4){font-size:8.5px;letter-spacing:-.2px}.rkc th:nth-child(5){font-size:8.5px;letter-spacing:-.2px}.rkc td.nm{padding:8px 5px}
+.crt tr.eh td{background:#e9efff;color:#1c3d7a;font-weight:800;text-align:left;font-size:10.5px;padding:6px 8px}.crt tr.eh i{font-weight:500;color:#55616b;font-size:9.5px}.crt td.sj{text-align:left;font-weight:600;padding-left:8px;font-size:10.5px}.crt td.sj2{font-size:11px}
+.mp{display:inline-block;padding:2px 8px;border-radius:99px;font-weight:800;font-size:10px}.mp.g{background:#dff5e6;color:#176b3a}.mp.a{background:#fff0cf;color:#a85a00}.mp.r{background:#ffe0e0;color:#b02525}
+@media print{.crt,.rkc{font-size:11px}}
+</style>
+<div id="app"></div>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>
+/* ====== Firebase settings ====== */
+const FIREBASE_CONFIG={
+  apiKey:"AIzaSyBIJWNt3B2nMN-xYu6mCTASrSO_5pP1vOM",
+  authDomain:"darul-hikma-faf8e.firebaseapp.com",
+  projectId:"darul-hikma-faf8e",
+  appId:"1:55106614435:web:e3e77f6eb94be73e873b16"
+};
+const ADMIN_EMAIL="sulaimankaleel2@gmail.com";
+/* ==================================================================================== */
+(function(){if(!window.firebase||FIREBASE_CONFIG.apiKey==="PASTE_HERE")return;
+firebase.initializeApp(FIREBASE_CONFIG);const au=firebase.auth(),fs=firebase.firestore();
+fs.enablePersistence().catch(function(){});
+window.FB={admin:ADMIN_EMAIL.toLowerCase(),
+login:(e,p)=>au.signInWithEmailAndPassword(e,p),
+logout:()=>au.signOut(),
+onAuth:cb=>au.onAuthStateChanged(cb),
+db:{doc:p=>({set:d=>fs.doc(p).set(JSON.parse(JSON.stringify(d))),delete:()=>fs.doc(p).delete()}),collection:p=>fs.collection(p)}};
+})();
+</script>
+<script>
+window.alert=function(m){var d=document.createElement('div');d.textContent=m;d.style.cssText='position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:#12402f;color:#fff;padding:11px 18px;border-radius:10px;border-bottom:2px solid #b88f35;font:500 14px/1.4 Inter,system-ui,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.3);z-index:99;max-width:90%';document.body.appendChild(d);setTimeout(function(){d.remove()},2600)};
+</script>
+
+<script>
+const K='hdm1';
+const SUR="Al-Fatiha,Al-Baqarah,Aal-Imran,An-Nisa,Al-Ma'idah,Al-An'am,Al-A'raf,Al-Anfal,At-Tawbah,Yunus,Hud,Yusuf,Ar-Ra'd,Ibrahim,Al-Hijr,An-Nahl,Al-Isra,Al-Kahf,Maryam,Ta-Ha,Al-Anbiya,Al-Hajj,Al-Mu'minun,An-Nur,Al-Furqan,Ash-Shu'ara,An-Naml,Al-Qasas,Al-Ankabut,Ar-Rum,Luqman,As-Sajdah,Al-Ahzab,Saba,Fatir,Ya-Sin,As-Saffat,Sad,Az-Zumar,Ghafir,Fussilat,Ash-Shura,Az-Zukhruf,Ad-Dukhan,Al-Jathiyah,Al-Ahqaf,Muhammad,Al-Fath,Al-Hujurat,Qaf,Adh-Dhariyat,At-Tur,An-Najm,Al-Qamar,Ar-Rahman,Al-Waqi'ah,Al-Hadid,Al-Mujadila,Al-Hashr,Al-Mumtahanah,As-Saff,Al-Jumu'ah,Al-Munafiqun,At-Taghabun,At-Talaq,At-Tahrim,Al-Mulk,Al-Qalam,Al-Haqqah,Al-Ma'arij,Nuh,Al-Jinn,Al-Muzzammil,Al-Muddaththir,Al-Qiyamah,Al-Insan,Al-Mursalat,An-Naba,An-Nazi'at,Abasa,At-Takwir,Al-Infitar,Al-Mutaffifin,Al-Inshiqaq,Al-Buruj,At-Tariq,Al-A'la,Al-Ghashiyah,Al-Fajr,Al-Balad,Ash-Shams,Al-Layl,Ad-Duha,Ash-Sharh,At-Tin,Al-Alaq,Al-Qadr,Al-Bayyinah,Az-Zalzalah,Al-Adiyat,Al-Qari'ah,At-Takathur,Al-Asr,Al-Humazah,Al-Fil,Quraysh,Al-Ma'un,Al-Kawthar,Al-Kafirun,An-Nasr,Al-Masad,Al-Ikhlas,Al-Falaq,An-Nas".split(',');
+const AY=[7,286,200,176,120,165,206,75,129,109,123,111,43,52,99,128,111,110,98,135,112,78,118,64,77,227,93,88,69,60,34,30,73,54,45,83,182,88,75,85,54,53,89,59,37,35,38,29,18,45,60,49,62,55,78,96,29,22,24,13,14,11,11,18,12,12,30,52,52,44,28,28,20,56,40,31,50,40,46,42,29,19,36,25,22,17,19,26,30,20,15,21,11,8,8,19,5,8,8,11,11,8,3,9,5,4,7,3,6,3,5,4,5,6];
+const JS=[[1,1],[2,142],[2,253],[3,92],[4,24],[4,148],[5,83],[6,111],[7,88],[8,41],[9,94],[11,6],[12,53],[15,2],[17,1],[18,75],[21,1],[23,1],[25,21],[27,60],[29,45],[33,31],[36,22],[39,32],[41,47],[46,1],[51,31],[58,1],[67,1],[78,1]];
+const ORD=[30,29,28,27,26,...Array.from({length:25},(_,i)=>i+1)];
+const jcOf=s=>s.jc??Math.floor(+s.juz||0);
+const juzEnd=j=>j==30?[114,6]:(([a,b])=>b>1?[a,b-1]:[a-1,AY[a-2]])(JS[j]);
+const juzNext=(a,b,j)=>{const e=juzEnd(j);if(a==e[0]&&b==e[1])return 'end';return b>=AY[a-1]?[a+1,1]:[a,b+1]};
+const surJ=(J,sel)=>{const a=JS[J-1][0],b=juzEnd(J)[0];return opts(SUR.slice(a-1,b).map((n,i)=>[a+i,(a+i)+'. '+n]),sel)};
+function taHint(J){const c=+document.getElementById('ts').value,e=juzEnd(J);document.getElementById('ta').placeholder='max '+(c==e[0]?e[1]:AY[c-1])}
+const lesTxt=x=>x.es&&x.es!=x.surah?`${SUR[x.surah-1]} ${x.from} → ${SUR[x.es-1]} ${x.to}`:`${SUR[x.surah-1]} ${x.from}–${x.to}`;
+let S={staff:[],st:[],hz:{},dr:{},mk:[],at:{}};
+
+let db=null,canW=true,uname='',last={},warned=false,ADMIN=false;
+const bundle=id=>({st:S.st.find(s=>s.id==id),hz:S.hz[id]||{},dr:S.dr[id]||{},mk:S.mk.filter(m=>m.sid==id)});
+const save=async()=>{if(!db)return;try{
+ for(const s of S.st){const b=bundle(s.id),j=JSON.stringify(b);if(last['st/'+s.id]!==j){last['st/'+s.id]=j;await db.doc('st/'+s.id).set(b)}}
+ for(const k of Object.keys(last))if(k.startsWith('st/')&&!S.st.some(s=>'st/'+s.id==k)){delete last[k];await db.doc(k).delete()}
+ for(const c in S.at)for(const d in S.at[c]){const k='at/'+c+'_'+d,o={cat:c,date:d,o:S.at[c][d]},j=JSON.stringify(o);if(last[k]!==j){last[k]=j;await db.doc(k).set(o)}}
+}catch(e){if(!warned){warned=true;alert('Could not save. You may have view-only access, or the connection failed.')}}};
+const redraw=()=>{if(typeof me==='undefined'||!me)return;const a=document.activeElement;if(a&&/INPUT|SELECT|TEXTAREA/.test(a.tagName))return;render()};
+function sub(){
+ db.collection('st').onSnapshot(sn=>{S.st=[];S.hz={};S.dr={};S.mk=[];sn.docs.forEach(d=>{const b=d.data();if(!b||!b.st)return;const id=b.st.id;S.st.push(b.st);S.hz[id]=b.hz||{};S.dr[id]=b.dr||{};S.mk.push(...(b.mk||[]));last['st/'+d.id]=JSON.stringify({st:b.st,hz:S.hz[id],dr:S.dr[id],mk:b.mk||[]})});redraw()},()=>{});
+ db.collection('at').onSnapshot(sn=>{S.at={};sn.docs.forEach(d=>{const x=d.data();if(!x||!x.cat)return;(S.at[x.cat]=S.at[x.cat]||{})[x.date]=x.o;last['at/'+d.id]=JSON.stringify(x)});redraw()},()=>{});
+}
+function boot(){FB.onAuth(u=>{if(u){db=FB.db;me={n:u.email};ADMIN=u.email.toLowerCase()===FB.admin;sub()}else{db=null;me=null}render()})}
+if(window.FB)boot();else window.addEventListener('fb-ready',boot);
+setTimeout(()=>{if(!window.FB){const w=document.getElementById('who');if(w)w.textContent='Firebase is not set up yet'}},3000);
+const q=i=>document.getElementById(i),v=i=>q(i).value;
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const today=()=>{const d=new Date();return new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,10)};
+let me=null,tab='home',opened=false,sid='',date=today(),acat='Hifz',rcat='Hifz',rf='',rt='',rsid='';
+const TABS={st:'Students',hz:'Hifz',rk:'Ranking',dr:'Dars',sc:'School',at:'Attendance',rp:'Reports',sf:'Staff'};
+const stu=id=>S.st.find(s=>s.id==id);
+const ayNow=()=>{const d=new Date(),y=d.getFullYear();return d.getMonth()>=5?y:y-1};
+const clsOf=s=>{const n=parseInt(s.cls);if(!n)return s.cls||'';const e=n+ayNow()-(s.ay||ayNow());return e>10?'Passed out':String(e)};
+const FAS=['FA 1','FA 2','Half year exam','FA 3','FA 4','Annual exam'];let scl=null,fa='FA 1';
+const opts=(a,sel)=>a.map(x=>`<option value="${esc(x[0])}" ${x[0]==sel?'selected':''}>${esc(x[1])}</option>`).join('');
+const stOpts=(cats,sel)=>'<option value="">Select student</option>'+opts(S.st.filter(s=>cats.includes(s.cat)).map(s=>[s.id,s.name+' ('+s.adm+')']),sel);
+const surOpts=sel=>opts(SUR.map((n,i)=>[i+1,(i+1)+'. '+n]),sel);
+const juzOpts=()=>opts([...Array(30)].map((_,i)=>[i+1,'Juz '+(i+1)]));
+const inp=(id,l,t='text',val='')=>`<div><label>${l}</label><input id="${id}" type="${t}" value="${esc(val)}"></div>`;
+const days=o=>Object.keys(o||{}).sort();
+
+async function login(){try{await FB.login(v('em').trim(),v('pw'))}catch(e){alert('Wrong email or password')}}
+function render(){
+ if(!me){q('app').innerHTML=`<div class="scene"><svg class="moon" viewBox="0 0 100 100"><mask id="m"><rect width="100" height="100" fill="#fff"/><circle cx="62" cy="40" r="28" fill="#000"/></mask><circle cx="48" cy="52" r="34" fill="#e3c46b" mask="url(#m)"/><polygon points="78,62 81,70 89,70 83,75 85,83 78,78 71,83 73,75 67,70 75,70" fill="#e3c46b"/></svg><svg class="sky" viewBox="0 0 400 140" preserveAspectRatio="xMidYMax slice"><g fill="#06231a" fill-opacity=".9"><path d="M140 140V95A60 60 0 0 1 260 95V140z"/><rect x="198" y="26" width="4" height="16"/><circle cx="200" cy="24" r="4"/><path d="M85 140V115A22 22 0 0 1 129 115V140z"/><path d="M271 140V115A22 22 0 0 1 315 115V140z"/><rect x="52" y="62" width="14" height="78"/><path d="M50 62L59 38L68 62z"/><rect x="334" y="62" width="14" height="78"/><path d="M332 62L341 38L350 62z"/><rect x="0" y="128" width="400" height="12"/></g></svg><div id="login" class="card"><div class="hero"><svg viewBox='0 0 120 80' width='120'><path d='M60 20C45 10 25 10 8 16v50c17-6 37-6 52 4 15-10 35-10 52-4V16C95 10 75 10 60 20z' fill='#fff' stroke='#c9a24a' stroke-width='3'/><path d='M60 20v50' stroke='#c9a24a' stroke-width='2'/><g stroke='#1f6b4a' stroke-opacity='.5' stroke-width='2' fill='none'><path d='M18 28q20-3 34 4M18 38q20-3 34 4M18 48q20-3 34 4M68 32q14-7 34-4M68 42q14-7 34-4M68 52q14-7 34-4'/></g><path d='M60 4a8 8 0 1 0 6 13a6 6 0 1 1-6-13z' fill='#c9a24a'/></svg><div class="bis">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</div><small>Hifz · Dars · School</small></div><h3>Darul Hikma</h3><p id="who" class="mut" style="text-align:center">Staff login</p><label>Email</label><input id="em" type="email" autocomplete="username"><label>Password</label><input id="pw" type="password" autocomplete="current-password" onkeydown="if(event.key==='Enter')login()"><button class="b" style="width:100%" onclick="login()">Login</button></div></div>`;return}
+  const IP={st:"M16 20v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 10a4 4 0 1 0 0-8 4 4 0 0 0 0 8M22 20v-2a4 4 0 0 0-3-3.9M16 2.1a4 4 0 0 1 0 7.8",hz:"M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5zM4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5",dr:"M8 21h12a2 2 0 0 0 2-2v-2H10v2a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v3h4M19 17V5a2 2 0 0 0-2-2H4",sc:"M22 10L12 4 2 10l10 6zM6 12v5c0 1.5 3 3 6 3s6-1.5 6-3v-5",at:"M8 2v4M16 2v4M3 10h18M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM9 16l2 2 4-4",rk:"M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3",rp:"M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 13h8M8 17h5",sf:"M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"};const IC=Object.fromEntries(Object.entries(IP).map(([k,p])=>[k,`<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${p}"/></svg>`]));const SV=p=>`<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${p}"/></svg>`;IC.hm=SV("M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10");IC.uc=SV("M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8M16 11l2 2 4-4");IC.ux=SV("M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8M17 8l5 5M22 8l-5 5");
+  const tabbar=()=>`<nav class="tabbar" aria-label="Main"><div class="tabs">${[['home','Home','hm'],['st','Students','st'],['hz','Hifz','hz'],['at','Attendance','at'],['rk','Ranking','rk']].map(([k,l,i])=>`<button class="${tab==k?'on':''}" onclick="go('${k}')"><span class="tp">${IC[i]}</span>${l}</button>`).join('')}</div></nav>`;
+  if(tab=='home'){const td=today();let pr=0,ab=0;for(const c in S.at){const o=(S.at[c]||{})[td]||{};for(const id in o){if(!stu(id))continue;if(o[id]=='A'||o['pm_'+id]=='A')ab++;else pr++}}
+   const SC=[['ind','st','Total students',S.st.length,'st'],['grn','uc','Present today',pr,'at'],['ros','ux','Absent today',ab,'at'],['amb','hz','In marhala',S.st.filter(x=>mhStage(x)).length,'hz']],MD=[['st','blu'],['hz','grn'],['rk','amb'],['dr','vio'],['sc','ind'],['at','tea'],['rp','ros'],['sf','sla']];
+   q('app').innerHTML=`<main class="home"><div class="hrow"><div class="chip2"><span class="lg"><svg width="26" height="26" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 7l4 9 9-4-4 9 9 4-9 4 4 9-9-4-4 9-4-9-9 4 4-9-9-4 9-4-4-9 9 4z" fill="none" stroke="#b88f35" stroke-width="2.2"/><circle cx="24" cy="24" r="4.5" fill="#17624a"/></svg></span><div><small>Hifz &amp; Dars</small><b>Darul Hikma</b></div></div><div class="acct"><button class="avt" aria-label="Account" onclick="q('um').hidden=!q('um').hidden">${esc((me.n||'U')[0].toUpperCase())}</button><div class="um" id="um" hidden><div class="mut">${esc(me.n)}</div><button class="s" onclick="FB.logout().then(()=>location.reload())">Logout</button></div></div></div>
+  
+  <div class="stats">${SC.map(x=>`<button class="stat c-${x[0]}" onclick="go('${x[4]}')"><span class="si">${IC[x[1]]}</span><b>${x[3]}</b><span class="l">${x[2]}</span></button>`).join('')}</div>
+  <h2 class="h2">Modules</h2><div class="mods">${MD.filter(([k])=>k!='sf'||ADMIN).map(([k,c])=>`<button class="mod" onclick="go('${k}')"><span class="mi c-${c}">${IC[k]}</span>${TABS[k]}</button>`).join('')}</div></main>${tabbar()}`;}
+  else{const sub=(opened&&stu(sid)&&(tab=='hz'||tab=='dr'||tab=='sc'))?stu(sid).name:(tab=='sc'&&scl?'Class '+scl:'');
+   q('app').innerHTML=`<div class="bar"><div class="shell"><button class="bk" onclick="back()" aria-label="Back"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button><div class="bt"><b>${TABS[tab]}</b>${sub?`<div class="mut">${esc(sub)}</div>`:''}</div></div></div><main>${view()}</main>${tabbar()}`}
+}
+const V={};function go(k){tab=k;opened=false;scl=null;render()}
+function back(){if(opened)opened=false;else if(tab=='sc'&&scl)scl=null;else tab='home';render()}
+function nameList(L,t){return `<div class="card"><h3>${t}</h3>${L.map((x,i)=>`<div class="row tap" onclick="sid='${x.id}';opened=true;render()"><span>${i+1}. <b>${esc(x.name)}</b> <span class="mut">${x.cat=='Dars'?'Dars':'Juz '+jzN(x)+(mhStage(x)?' · Marhala '+mhStage(x):'')}</span></span><span>›</span></div>`).join('')||'<p class="mut">No students</p>'}</div>`}
+function classList(){return `<div class="card"><h3>Select class</h3>${[6,7,8,9,10].map(c=>`<div class="row tap" onclick="scl='${c}';opened=false;render()"><b>Class ${c}</b><span class="mut">${S.st.filter(x=>clsOf(x)==c).length} students ›</span></div>`).join('')}</div>`}
+function view(){if((tab=='hz'||tab=='dr'||tab=='sc')&&opened&&!stu(sid))opened=false;
+ if(tab=='hz'&&!opened)return nameList(S.st.filter(x=>x.cat=='Hifz'||x.cat=='Hafiz'),'Select student');
+ if(tab=='dr'&&!opened)return nameList(S.st.filter(x=>x.cat=='Dars'),'Select student');
+ if(tab=='sc'){if(!scl)return classList();if(!opened)return nameList(S.st.filter(x=>clsOf(x)==scl),'Class '+scl)}
+ return V[tab]()}
+
+/* STUDENTS */
+V.st=()=>`<div class="card"><h3>Add student</h3><div class="g">
+${inp('n','Student name')}${inp('ad','Admission no.')}${inp('pn','Parent name')}${inp('pp','Parent WhatsApp no.','tel')}
+${inp('jz','Juz studied (e.g. 5 = Amma to Hameem)','number').replace('<input','<input step="0.05"')}${inp('sn','School name')}<div><label>School class</label><select id="sc"><option value="">-</option>${[6,7,8,9,10].map(c=>`<option>${c}</option>`).join('')}</select></div>${inp('un','Ustad name')}${inp('up','Ustad phone','tel')}
+<div><label>Section (only one)</label><select id="ct"><option>Hifz</option><option value="Hafiz">Hafiz (revision only)</option><option>Dars</option></select></div></div>
+<button class="b" onclick="addSt()">Save student</button></div>
+<h3 style="margin:4px 2px 10px">Students (${S.st.length})</h3><div class="sg">${S.st.map(s=>`<div class="card"><div class="row" style="justify-content:flex-start;gap:10px"><div class="av">${esc((s.name||'?')[0].toUpperCase())}</div><div><b>${esc(s.name)}</b><div class="mut">Adm ${esc(s.adm)}</div></div></div><div><span class="tag">${s.cat=='Hafiz'?'Hafiz':s.cat}</span> <span class="mut">Class ${esc(clsOf(s))||'-'} · ${esc(s.school)||'-'}</span></div><div class="mut">Juz ${jzN(s)} / 30</div><div class="meter"><i style="width:${Math.min(100,jzN(s)*100/30)}%"></i></div><div class="mut">Parent: ${esc(s.parent)||'-'} ${esc(s.phone)}<br>Ustad: ${esc(s.ustad)||'-'}</div><button class="s d" onclick="delSt('${s.id}')">Delete</button></div>`).join('')||'<p class="mut">No students yet</p>'}</div>`;
+const totPg=s=>(+s.juz||0)*20+Object.values(S.hz[s.id]||{}).reduce((a,r)=>a+(+r.pg||0),0);
+const jzN=s=>Math.max(+(totPg(s)/20).toFixed(2),jcOf(s),(s.cleared||[]).length);
+const pgR=(s,f,t)=>Object.entries(S.hz[s.id]||{}).filter(([d])=>(!f||d>=f)&&(!t||d<=t)).reduce((a,[,r])=>a+(+r.pg||0),0);
+let rkc='';
+function addSt(){if(!v('n').trim()||!v('ad').trim())return alert('Name and admission no. required');
+ if(S.st.some(s=>s.adm==v('ad')))return alert('Admission no. already exists');
+ S.st.push({id:Date.now().toString(36),name:v('n'),adm:v('ad'),parent:v('pn'),phone:v('pp'),juz:v('jz'),school:v('sn'),cls:v('sc'),ay:ayNow(),ustad:v('un'),uphone:v('up'),cat:v('ct'),cleared:[]});save();render()}
+function delSt(id){if(!ADMIN)return alert('Only the admin can delete students');if(confirm('Delete this student and all records?')){S.st=S.st.filter(s=>s.id!=id);delete S.hz[id];delete S.dr[id];S.mk=S.mk.filter(m=>m.sid!=id);save();render()}}
+
+/* HIFZ */
+function sabqiRange(id,d,J){const r=S.hz[id]||{};const L=days(r).filter(x=>x<d&&r[x].sabaq&&(!J||r[x].sabaq.juz==J));
+ if(!L.length)return null;const a=r[L[0]].sabaq,b=r[L[L.length-1]].sabaq;return{surah:a.surah,from:a.from,es:b.es||b.surah,to:b.to,n:L.length}}
+const sabqiTxt=q=>{const a=ayN(q);return lesTxt(q)+' ('+a+' ayah, '+pgTxt(estPg(a))+')'};
+V.hz=()=>{let h=`<div class="card"><div class="g">${inp('hd','Date','date',date).replace('<input','<input onchange="date=this.value;render()"')}</div></div>`;
+ if(!sid)return h;const s=stu(sid);if(!s)return h;const r=((S.hz[sid]||{})[date])||{};
+ if(s.cat=='Hafiz'){const all=days(S.hz[sid]||{}).flatMap(d=>((S.hz[sid][d]||{}).rev||[]).map(j=>({d,j}))),lastJ=all.length?all[all.length-1].j:0,nx=lastJ%30+1;
+  h+=`<div class="card"><h3>Revision – juz recited</h3><p class="mut">Hafiz: only revision. Juz repeats 1 to 30 again and again.</p><div class="g"><div><label>Juz</label><select id="rj">${[...Array(30)].map((_,i)=>`<option value="${i+1}" ${i+1==nx?'selected':''}>Juz ${i+1}</option>`).join('')}</select></div></div><button class="b" onclick="addRev()">Add juz</button>${(r.rev||[]).map((j,i)=>`<div class="row"><span>Juz ${j} ✓</span><button class="s d" onclick="delRev(${i})">×</button></div>`).join('')}</div>
+  <div class="card t"><h3>History</h3><table><tr><th>Date</th><th>Juz</th></tr>${all.slice().reverse().slice(0,40).map(x=>`<tr><td>${x.d}</td><td>Juz ${x.j}</td></tr>`).join('')||'<tr><td class="mut">Nothing yet</td></tr>'}</table><p class="mut">Completed rounds: ${Math.floor(all.length/30)} · Next: Juz ${nx}</p></div>`;return h}
+ if(mhStage(s))return h+mhCard(s);
+ h+=`<div class="card"><h3>Pages learned</h3><p class="mut">1 juz = 20 pages. Today: ${r.pg||0} pages · Total: ${jzN(s)} juz (${Math.round(totPg(s)*100)/100} pages)</p><div class="row"><input id="pgs" type="number" step="0.25" placeholder="Pages"><button class="s" onclick="addPg()">Add</button></div></div>`;
+  const jc=jcOf(s),J=ORD[jc],np=s.np||(J?JS[J-1]:null);
+  if(jc>=30)h+=`<div class="card"><h3>Sabk</h3><p>All 30 juz completed ✓ Alhamdulillah</p></div>`;
+  else if(np==='end')h+=`<div class="card"><h3>Sabk – Juz ${J}</h3><p>This juz lesson is complete. Tap <b>Juz cleared</b> below to start Juz ${ORD[jc+1]||'–'}.</p>${r.sabaq?`<p class="mut">Saved: ${lesTxt(r.sabaq)}</p>`:''}</div>`;
+  else h+=`<div class="card"><h3>Sabk – new lesson</h3><p class="mut">Juz ${J} · From is filled automatically</p><div class="g"><div><label>From surah</label><select id="fs">${surJ(J,np[0])}</select></div>${inp('fa','From ayah','number',np[1])}<div><label>To surah</label><select id="ts" onchange="taHint(${J})">${surJ(J,np[0])}</select></div>${inp('ta','To ayah','number')}</div><button class="b" onclick="saveSabaq()">Save sabk</button>${r.sabaq?`<p class="mut">Saved: ${lesTxt(r.sabaq)}</p>`:''}</div>`;
+ const sq=sabqiRange(sid,date,r.sabaq?r.sabaq.juz:J);
+ h+=`<div class="card"><h3>Maa Sabk – previous lessons (auto)</h3>${sq?`<p><b>${esc(sabqiTxt(sq))}</b></p><p class="mut">From the start of this juz up to the previous lesson. Grows automatically with each new sabaq.</p><div class=\"row\"><b>Read today?</b><button class=\"s\" ${r.sbqOk?'':'style=\"background:var(--pri);color:var(--on-pri);border-color:var(--pri)\"'} onclick=\"tickSbq()\">${r.sbqOk?'Read ✓ (tap to undo)':'Done ✓'}</button></div>`:'<p class="mut">No earlier sabaq in this juz yet.</p>'}</div>`;
+  if(!jc)h+=`<div class="card"><h3>Thakraar</h3><p class="mut">Starts after the first juz is cleared.</p></div>`;
+  else{const m=Math.min(jc,30),n=s.mn||0,hf=n%(m*2),mj=ORD[Math.floor(hf/2)],mp=hf%2?'2nd half':'1st half';
+   h+=`<div class="card"><h3>Thakraar – afternoon (half juz)</h3><p class="mut">Order: ${ORD.slice(0,m).join(' → ')} (repeats)</p>${(r.manzil||[]).map((x,i,A)=>`<div class="row"><b>Juz ${x.juz} – ${x.half}</b>${i==A.length-1?`<button class="s" onclick="undoManzil()">Done ✓ (tap to undo)</button>`:'<span class="mut">Done ✓</span>'}</div>`).join('')}<div class="row"><b>Next: Juz ${mj} – ${mp}</b><button class="s" ${(r.manzil||[]).length?'':'style="background:var(--pri);color:var(--on-pri);border-color:var(--pri)"'} onclick="doManzil(${mj},'${mp}')">${(r.manzil||[]).length?'Add ✓':'Done ✓'}</button></div></div>`}
+  h+=`<div class="card"><h3>Juz clear</h3><p class="mut">${jc} juz cleared${jc<30?' · learning Juz '+ORD[jc]:''}${jc?' · cleared: '+ORD.slice(0,jc).join(', '):''}</p>${jc<30?(np==='end'?`<button class="b" onclick="clearJuz()">Juz ${ORD[jc]} cleared ✓</button>`:`<p class="mut">The clear option appears once the Juz ${ORD[jc]} sabk is completed.</p>`):''} ${jc?'<button class="s" onclick="undoJuz()">Undo</button>':''}</div>`;return h};
+const mhDone=s=>s.mh??Math.floor(Math.floor(+s.juz||0)/5)*5;
+const mhStage=s=>{const m=Math.floor(jcOf(s)/5)*5;return m>0&&m<=30&&m>mhDone(s)?m:0};
+const mhFmt=a=>{const j=Math.floor(a);return (j||'')+(a>j?'½':'')+' juz'};
+function mhCard(s){const M=mhStage(s),L=(s.mr||[]).map((x,i)=>({...x,i})).filter(x=>x.st==M),T=Math.round(L.reduce((a,x)=>a+x.a,0)*10)/10;
+ if(s.mq==M)return `<div class="card"><div class="row"><h3 style="margin:0">Marhala exam – ${M} juz</h3><span class="tag">Exam</span></div><p class="mut" style="margin-top:8px">Recitation submitted. Enter the exam marks to continue to the next juz.</p><div class="g">${inp('xm','Marks','number')}${inp('xx','Out of','number','100')}</div><button class="b" onclick="saveMhExam()">Submit exam</button> <button class="s" style="margin-left:6px" onclick="reopenMh()">Back to recitation</button></div>`;
+ const O=[0.5,1,1.5,2,2.5,3,3.5,4,4.5,5].map(a=>`<option value="${a}" ${a==1?'selected':''}>${mhFmt(a)}</option>`).join('');
+ return `<div class="card"><div class="row"><h3 style="margin:0">Marhala – ${M} juz</h3><span class="tag">Recitation</span></div><p class="mut" style="margin-top:8px">Mark the juz recited each day. New lessons return after the marhala exam.</p><div class="row"><b>${T} / ${M} juz</b><span class="mut">${T>=M?'Complete':'Remaining '+Math.round((M-T)*10)/10+' juz'}</span></div><div class="meter"><i style="width:${Math.min(100,T*100/M)}%"></i></div><div class="g"><div><label>Juz recited</label><select id="mha">${O}</select></div></div><button class="b" onclick="addMh()">Add</button>${L.length?`<div style="margin-top:14px">${L.slice().reverse().map(x=>`<div class="row"><span>${x.d} · <b>${mhFmt(x.a)}</b></span><button class="s d" onclick="delMh(${x.i})">×</button></div>`).join('')}</div>`:''}</div>
+ <div class="card"><button class="b" style="margin-top:0" onclick="submitMh()" ${T>=M?'':'disabled'}>Submit marhala</button><p class="mut" style="margin:8px 0 0">${T>=M?'Submit to enter the exam marks.':'Submit is available after '+M+' juz are recited.'}</p>${L.length?'':`<button class="s" style="margin-top:10px" onclick="undoJuz()">Undo juz clear</button>`}</div>`}
+function addMh(){const s=stu(sid),a=+v('mha');if(!a)return;(s.mr=s.mr||[]).push({st:mhStage(s),d:date,a});save();render()}
+function delMh(i){stu(sid).mr.splice(i,1);save();render()}
+function submitMh(){const s=stu(sid);s.mq=mhStage(s);save();render()}
+function reopenMh(){stu(sid).mq=0;save();render()}
+function saveMhExam(){const s=stu(sid),M=mhStage(s);if(v('xm')==='')return alert('Enter the exam marks');const mk=+v('xm'),mx=+v('xx')||100;if(mk<0||mk>mx)return alert('Marks must be between 0 and '+mx);(s.me=s.me||[]).push({st:M,d:date,mk,mx});s.mh=M;s.mq=0;save();alert('Marhala exam saved');render()}
+const hday=()=>{S.hz[sid]=S.hz[sid]||{};return S.hz[sid][date]=S.hz[sid][date]||{}};
+function addPg(){const n=+v('pgs');if(!n)return;const r=hday();r.pg=(r.pg||0)+n;save();render()}
+function addRev(){const r=hday();r.rev=r.rev||[];r.rev.push(+v('rj'));save();render()}
+function delRev(i){const r=hday();r.rev.splice(i,1);save();render()}
+function saveSabaq(){const s=stu(sid),J=ORD[jcOf(s)],a=+v('fs'),b=+v('fa'),c=+v('ts'),d=+v('ta');if(!b||!d)return alert('Enter ayah numbers');const k=(x,y)=>x*1000+y,st=JS[J-1],en=juzEnd(J);
+ if(b>AY[a-1]||d>AY[c-1]||k(a,b)>k(c,d)||k(a,b)<k(st[0],st[1])||k(c,d)>k(en[0],en[1]))return alert('Range must be inside Juz '+J+' and in order');
+ const o=hday().sabaq,k2=o&&o.juz==J;hday().sabaq={juz:J,surah:k2?o.surah:a,from:k2?o.from:b,es:c,to:d};s.np=juzNext(c,d,J);save();render()}
+function undoManzil(){const r=hday(),s=stu(sid);if(!(r.manzil||[]).length)return;r.manzil.pop();s.mn=Math.max(0,(s.mn||0)-1);save();render()}
+function doManzil(j,h){const r=hday(),s=stu(sid);r.manzil=r.manzil||[];r.manzil.push({juz:j,half:h});s.mn=(s.mn||0)+1;save();render()}
+function undoJuz(){const s=stu(sid),jc=jcOf(s);if(jc<1)return;s.jc=jc-1;s.cleared=(s.cleared||[]).filter(x=>x!=ORD[jc-1]);s.np='end';{const h=S.hz[sid]||{},d=days(h).filter(x=>h[x].jz>0).pop();if(d){h[d].jz--;if(h[d].jzn)h[d].jzn.pop()}}save();render()}
+function tickSbq(){const r=hday();r.sbqOk=!r.sbqOk;save();render()}
+function tickSabqi(d,c){const r=hday();r.sabqi=r.sabqi||{};r.sabqi[d]=c;save()}
+function saveManzil(){const r=hday();r.manzil=r.manzil||[];r.manzil.push({juz:v('mj'),half:v('mh')});save();render()}
+function clearJuz(){const s=stu(sid),jc=jcOf(s);if(jc>=30)return;s.cleared=s.cleared||[];if(!s.cleared.includes(ORD[jc]))s.cleared.push(ORD[jc]);s.jc=jc+1;delete s.np;{const r=hday();r.jz=(r.jz||0)+1;(r.jzn=r.jzn||[]).push(ORD[jc])}save();render()}
+
+/* DARS */
+V.dr=()=>{let h=`<div class="card"><div class="g">${inp('hd','Date','date',date).replace('<input','<input onchange="date=this.value;render()"')}</div></div>`;
+ if(!sid||!stu(sid))return h;
+ h+=`<div class="card"><h3>Kitab / lesson</h3>${inp('kb','Kitab')}${inp('pg','Chapter / page / note')}<label>Grade</label><select id="gr"><option>Excellent</option><option>Good</option><option>Average</option><option>Needs improvement</option></select><button class="b" onclick="saveDars()">Save</button></div>
+ <div class="card t"><table><tr><th>Date</th><th>Kitab</th><th>Note</th><th>Grade</th></tr>${days(S.dr[sid]).reverse().flatMap(d=>S.dr[sid][d].map(e=>`<tr><td>${d}</td><td>${esc(e.kb)}</td><td>${esc(e.pg)}</td><td>${e.gr}</td></tr>`)).join('')}</table></div><button class="b pdf" onclick="darsPdf()">Download PDF</button> <button class="b wa" onclick="waDars()">WhatsApp parent</button><p id="pdfmsg" class="mut"></p>`;return h};
+function saveDars(){if(!v('kb').trim())return alert('Enter kitab');S.dr[sid]=S.dr[sid]||{};(S.dr[sid][date]=S.dr[sid][date]||[]).push({kb:v('kb'),pg:v('pg'),gr:v('gr')});save();render()}
+
+/* SCHOOL */
+V.sc=()=>{const s=stu(sid);if(!s)return '';let h=`<div class="card"><b>${esc(s.name)}</b><p class="mut">Class ${clsOf(s)} · ${s.cat} · School: ${esc(s.school)||'-'}</p></div>`;
+ h+=`<div class="card"><h3>Add marks</h3><div class="g"><div><label>Exam</label><select id="ex" onchange="fa=this.value">${FAS.map(f=>`<option ${f==fa?'selected':''}>${f}</option>`).join('')}</select></div><div><label>Subject</label><select id="sb"><optgroup label="Language"><option>English</option><option>Kannada</option><option>Hindi</option></optgroup><optgroup label="Subject"><option>Science</option><option>Social Science</option><option>Mathematics</option></optgroup></select></div>${inp('mk','Mark','number')}${inp('mx','Out of','number','100')}</div><button class="b" onclick="addMark()">Add</button></div>`;
+ const M=S.mk.filter(m=>m.sid==sid),ex=[...new Set([...FAS,...M.map(m=>m.ex)])].filter(f=>M.some(m=>m.ex==f));
+ h+=ex.map(f=>{const X=M.filter(m=>m.ex==f),t=X.reduce((a,m)=>a+m.mk,0),y=X.reduce((a,m)=>a+m.mx,0);return `<div class="card"><h3>${esc(f)}</h3><table style="width:100%;border-collapse:collapse;margin-bottom:10px"><tr style="background:#e8f2ec"><th style="border:1px solid #cfd8d3;padding:8px 6px;text-align:left">Subject</th><th style="border:1px solid #cfd8d3;padding:8px 6px">Mark</th><th style="border:1px solid #cfd8d3;padding:8px 6px">Out of</th><th style="border:1px solid #cfd8d3;padding:8px 6px"></th></tr>${X.map(m=>`<tr><td style="border:1px solid #cfd8d3;padding:8px 6px">${esc(m.sb)}</td><td style="border:1px solid #cfd8d3;padding:8px 6px;text-align:center">${m.mk}</td><td style="border:1px solid #cfd8d3;padding:8px 6px;text-align:center">${m.mx}</td><td style="border:1px solid #cfd8d3;padding:8px 6px;text-align:center"><button class="s d" onclick="delMark(${S.mk.indexOf(m)})">×</button></td></tr>`).join('')}<tr style="font-weight:700;background:#f4f8f6"><td style="border:1px solid #cfd8d3;padding:8px 6px">Total</td><td style="border:1px solid #cfd8d3;padding:8px 6px;text-align:center">${t}</td><td style="border:1px solid #cfd8d3;padding:8px 6px;text-align:center">${y}</td><td style="border:1px solid #cfd8d3;padding:8px 6px;text-align:center">${y?Math.round(t*100/y):0}%</td></tr></table><button class="b pdf" onclick="examPdf('${f}')">Download PDF</button> <button class="b wa" onclick="waFA('${f}')">WhatsApp parent</button></div>`}).join('')||'<div class="card mut">No marks yet</div>';
+ if(ex.length>1)h+=`<button class="b pdf" onclick="examPdf('')">Download all (PDF)</button> <button class="b wa" onclick="waFA('')">WhatsApp parent</button>`;h+='<p id="pdfmsg" class="mut"></p>';return h};
+function delMark(i){S.mk.splice(i,1);save();render()}
+function faText(s,f){const M=S.mk.filter(m=>m.sid==s.id&&(!f||m.ex==f)),L=['Darul Hikma – School Exam Result',`Name: ${s.name} (Adm ${s.adm})`,`Class: ${clsOf(s)||'-'}`,''];[...new Set([...FAS,...M.map(m=>m.ex)])].filter(x=>M.some(m=>m.ex==x)).forEach(x=>{const X=M.filter(m=>m.ex==x),t=X.reduce((a,m)=>a+m.mk,0),y=X.reduce((a,m)=>a+m.mx,0);L.push(x+':',...X.map(m=>`${m.sb}: ${m.mk}/${m.mx}`),`Total: ${t}/${y} (${y?Math.round(t*100/y):0}%)`,'')});return L.join('\n')}
+function waFA(f){const s=stu(sid);let n=(s.phone||'').replace(/\D/g,'');if(!n)return alert('No parent number saved');if(n.length==10)n='91'+n;window.open('https://wa.me/'+n,'_blank')}
+function addMark(){if(!v('sb').trim()||v('mk')==='')return alert('Enter subject and mark');S.mk.push({sid,d:today(),c:clsOf(stu(sid)),ex:v('ex'),sb:v('sb'),mk:+v('mk'),mx:+v('mx')||100});save();render()}
+
+/* ATTENDANCE */
+V.at=()=>{const L=S.st.filter(s=>s.cat==acat);const o=((S.at[acat]||{})[date])||null,ss=o?(o._s||'ap'):'';
+ const chip=(k,t)=>ss.includes(k)?`<span class="pl gr">${t} saved ✓</span>`:`<span class="pl nt">${t}: not taken</span>`;
+ return `<div class="card"><div class="g"><div><label>Section</label><select onchange="acat=this.value;render()">${['Hifz','Hafiz','Dars'].map(c=>`<option ${c==acat?'selected':''}>${c}</option>`).join('')}</select></div>${inp('hd','Date','date',date).replace('<input','<input onchange="date=this.value;render()"')}</div></div>
+ <div class="card"><div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px">${chip('a','Morning')}${chip('p','Afternoon')}</div>${L.map(s=>{const x=attOf(acat,date,s.id);const rw=(t,n,v)=>`<div class="row" style="margin:2px 0;gap:6px"><span class="mut" style="flex:1">${t}</span><label class="row" style="margin:0"><input type="radio" name="${n}${s.id}" value="P" ${v!='A'?'checked':''}>Present</label><label class="row" style="margin:0"><input type="radio" name="${n}${s.id}" value="A" ${v=='A'?'checked':''}>Absent</label></div>`;return `<div style="padding:8px 0;border-bottom:1px solid var(--bd)"><b>${esc(s.name)}</b>${rw('Morning','a',x.am)}${rw('Afternoon','p',x.pm)}</div>`}).join('')||'<p class="mut">No students in this section.</p>'}${L.length?`<div class="sv"><button class="b" onclick="saveAtt('a')">Save Morning</button><button class="b pm" onclick="saveAtt('p')">Save Afternoon</button><button class="b both" onclick="saveAtt('ap')">Save both</button></div>`:''}</div>`};
+function saveAtt(m){const old=(S.at[acat]||{})[date]||null,o=old?{...old}:{},prev=old?(old._s||'ap'):'',L=S.st.filter(s=>s.cat==acat);
+ if(old&&!old._s)L.forEach(s=>{if(o['pm_'+s.id]===undefined&&o[s.id]!==undefined)o['pm_'+s.id]=o[s.id]});
+ L.forEach(s=>{const c=document.querySelector(`input[name="a${s.id}"]:checked`),c2=document.querySelector(`input[name="p${s.id}"]:checked`);if(m.includes('a'))o[s.id]=c?c.value:'P';if(m.includes('p'))o['pm_'+s.id]=c2?c2.value:'P'});
+ o._s=[...new Set((prev+m).split(''))].sort().join('');S.at[acat]=S.at[acat]||{};S.at[acat][date]=o;save();alert(m=='a'?'Morning attendance saved':m=='p'?'Afternoon attendance saved':'Morning and afternoon attendance saved');render()}
+
+/* REPORTS */
+V.rp=()=>{const cats={Hifz:['Hifz','Hafiz'],Dars:['Dars'],School:['Hifz','Hafiz','Dars']};
+ return `<div class="card"><div class="g"><div><label>Report type</label><select onchange="rcat=this.value;rsid='';if(rcat=='Ranking'&&!rf)rf=today().slice(0,7)+'-01';render()">${Object.keys(cats).map(c=>`<option ${c==rcat?'selected':''}>${c}</option>`).join('')}</select></div><div><label>Student</label><select onchange="rsid=this.value;render()">${stOpts(cats[rcat],rsid)}</select></div>
+ ${rcat=='Hifz'?`<div><label>Month</label><input type="month" value="${mRange()[0].slice(0,7)}" onchange="rm=this.value;render()"></div>`:inp('rf','From','date',rf).replace('<input','<input onchange="rf=this.value;render()"')+inp('rt','To','date',rt).replace('<input','<input onchange="rt=this.value;render()"')}</div></div>${rsid&&stu(rsid)?repBox():''}`};
+let rm='';let rkp='month',rkb='tot',rkd=today(),rkf='',rkt='';
+const addDays=(d,n)=>{const x=new Date(d+'T00:00:00Z');x.setUTCDate(x.getUTCDate()+n);return x.toISOString().slice(0,10)};
+function rkRange(){const t=today();if(rkp=='day')return[rkd,rkd];if(rkp=='week')return[addDays(t,-6),t];if(rkp=='cweek'){const w=new Date(t+'T00:00:00Z').getUTCDay();const st=addDays(t,-((w+6)%7));return[st,addDays(st,6)]}if(rkp=='month')return[t.slice(0,7)+'-01',new Date(Date.UTC(+t.slice(0,4),+t.slice(5,7),0)).toISOString().slice(0,10)];if(rkp=='lmonth'){const y=+t.slice(0,4),m=+t.slice(5,7)-1,f=new Date(Date.UTC(y,m-1,1)),e=new Date(Date.UTC(y,m,0));return[f.toISOString().slice(0,10),e.toISOString().slice(0,10)]}return[rkf||t,rkt||t]}
+const juzTxt=p=>{p=Math.round((+p||0)*100)/100;const j=Math.floor(p/20),r=Math.round((p-j*20)*100)/100,pl=r==1?'page':'pages';return j?(r?`${j} juz ${r} ${pl}`:`${j} juz`):`${r} ${pl}`};const ayN=x=>{if(!x||!x.from)return 0;const a=x.surah,c=x.es||x.surah;if(a==c)return x.to-x.from+1;let n=AY[a-1]-x.from+1;for(let i=a+1;i<c;i++)n+=AY[i-1];return n+x.to};
+const estPg=a=>Math.round(a/10.32*2)/2;const pgTxt=n=>{n=+n||0;if(n==0.5)return'Half page';const w=Math.floor(n),h=n%1?'½':'';return(w||'')+h+(n<=1?' page':' pages')};
+const PRZ=['🥇 1st Prize','🥈 2nd Prize','🥉 3rd Prize'];
+function rkList(){const[f,t]=rkRange();return S.st.filter(x=>{if(rkc&&clsOf(x)!=rkc)return false;if(x.cat=='Hifz')return true;return Object.entries(S.hz[x.id]||{}).some(([d,r])=>d>=f&&d<=t&&(r.sabaq||r.pg||r.jz))}).map(x=>{const H=Object.entries(S.hz[x.id]||{}).filter(([d])=>d>=f&&d<=t),M=(x.mr||[]).filter(m=>m.d>=f&&m.d<=t);
+ const pg=Math.max(H.reduce((a,[,r])=>a+(+r.pg||(r.sabaq?estPg(ayN(r.sabaq)):0)),0),H.reduce((a,[,r])=>a+(+r.jz||0),0)*20),mz=H.reduce((a,[,r])=>a+(r.manzil||[]).length*0.5,0),mj=M.reduce((a,m)=>a+(+m.a||0),0),dset=new Set([...H.filter(([,r])=>r.sabaq||r.pg||r.jz||(r.manzil&&r.manzil.length)).map(([d])=>d),...M.map(m=>m.d)]);
+ return{s:x,ay:H.reduce((a,[,r])=>a+ayN(r.sabaq),0),pg,mj,mz,tot:pg+(mj+mz)*20,dy:dset.size,jz:H.reduce((a,[,r])=>a+(+r.jz||0),0),att:attStat(x.cat,x.id,d=>d>=f&&d<=t)}}).sort((a,b)=>(b[rkb]-a[rkb])||(b.dy-a.dy)||(b.tot-a.tot)||(b.att.p-a.att.p)||(jzN(b.s)-jzN(a.s))||String(a.s.name).localeCompare(String(b.s.name)))}
+function rkRanked(){return rkList().map((r,i)=>({...r,rk:i+1}))}
+const rkMain=r=>rkb=='dy'?r.dy+(r.dy==1?' day':' days'):rkb=='mz'?mhFmt(r.mz):juzTxt(rkb=='pg'?r.pg:r.tot);
+const rkLines=r=>['Sabk: '+juzTxt(r.pg)+(r.ay?' ('+r.ay+' ayah)':''),...(r.mz?['Thakraar: '+mhFmt(r.mz)]:[]),...(r.mj?['Marhala: '+mhFmt(r.mj)]:[]),...(r.jz?['Juz cleared: '+r.jz]:[]),r.dy+(r.dy==1?' day':' days')+' studied',...(r.att&&r.att.n?['Attendance: '+hf(r.att.p)+' / '+hf(r.att.n)+' days']:[])];
+const rkSub=r=>rkLines(r).join(' | ');
+function rkText(){const[f,t]=rkRange();return ['Darul Hikma Hifz Quran College','Ranking',`${f} to ${t}${rkc?' · Class '+rkc:''}`,'',...rkRanked().map(r=>`${r.rk}. ${r.s.name}${r.rk<4&&r[rkb]>0?' ('+PRZ[r.rk-1]+')':''} – ${rkMain(r)} | ${rkSub(r)}`)].join('\n')}
+
+const MN=['JANUARY','FEBRUARY','MARCH','APRIL','MAY','JUNE','JULY','AUGUST','SEPTEMBER','OCTOBER','NOVEMBER','DECEMBER'];
+const jp=p=>{p=Math.round((+p||0)*2)/2;const j=Math.floor(p/20),r=p-j*20,rp=r?(Math.floor(r)||'')+(r%1?'½':''):'';const a=[];if(j)a.push(j+' JUZH');if(rp)a.push(rp+' PAGE');return a.join(' ')||'0 PAGE'};
+const ORDS=n=>n+(['th','st','nd','rd'][n%10]&&(n%100<11||n%100>13)?['th','st','nd','rd'][n%10]:'th');
+const stk=p=>{p=Math.round((+p||0)*2)/2;if(p>=20){const j=Math.floor(p/20),r=p-j*20;return `${j}<small>JUZ'${r?' +'+hf(r)+' PG':''}</small>`}return `${hf(p)}<small>${p>1?'PAGES':'PAGE'}</small>`};
+function rkTable(R,f,t){const mon=(rkp=='month'||rkp=='lmonth')?'MONTHLY REPORT · '+MN[+f.slice(5,7)-1]+' '+f.slice(0,4):'REPORT · '+f+' to '+t;
+ const rows=R.map(r=>{const a=r.att||{p:0,n:0},pc=a.n?Math.round(a.p/a.n*100):0;return `<tr><td class="nm">${r.rk}. ${esc(r.s.name)}<span class="md m${Math.min(r.rk,3)}">${ORDS(r.rk)}</span></td><td><span class="bg ${r.pg>0?'or':'gy'}">${stk(r.pg)}</span></td><td><span class="bg pu">${hf(Math.round(jzN(r.s)*2)/2)}<small>JUZ'</small></span></td><td><span class="bg sk">${stk((r.mz+r.mj)*20)}</span></td><td class="at2">${a.n?`<b>${hf(a.p)} / ${hf(a.n)} DAYS</b><span class="pc">(${pc}%)</span>`:'<b>–</b>'}</td></tr>`}).join('')||'<tr><td colspan="5">No Hifz students</td></tr>';
+ return `<div class="rch"><svg viewBox="0 0 64 64" width="44" height="44"><path d="M32 5c-9 6-14 13-14 22h28c0-9-5-16-14-22z" fill="none" stroke="#f3d27a" stroke-width="2.6" stroke-linejoin="round"/><path d="M11 30c7-2 14-1 21 4 7-5 14-6 21-4v21c-7-2-14-1-21 4-7-5-14-6-21-4z" fill="#fff" stroke="#f3d27a" stroke-width="2.6" stroke-linejoin="round"/><path d="M32 34v21" stroke="#f3d27a" stroke-width="2.6"/></svg><div><b>DARUL HIKMA HIFZ QURAN COLLEGE</b><span>${mon}${rkc?' · CLASS '+esc(rkc):''}</span></div></div><div class="rcw"><table class="rkc"><colgroup><col style="width:25%"><col style="width:14%"><col style="width:13%"><col style="width:21%"><col style="width:27%"></colgroup><thead><tr><th>RANK &amp;<br>NAME 🏆</th><th>SABK</th><th>TOTAL<br>JUZ'</th><th>THAKRAAR</th><th>ATTENDANCE<br>(PRES / TOTAL)</th></tr></thead><tbody>${rows}</tbody></table></div>`}
+V.rk=()=>{const[f,t]=rkRange(),R=rkRanked();
+ return `<div class="card"><div class="g"><div><label>Period</label><select onchange="rkp=this.value;render()">${opts([['day','Day'],['cweek','This week'],['week','Last 7 days'],['month','This month'],['lmonth','Last month'],['custom','Custom']],rkp)}</select></div><div><label>Rank by</label><select onchange="rkb=this.value;render()">${opts([['tot','Total (sabk + thakraar + marhala)'],['pg','Sabk only'],['mz','Thakraar only'],['dy','Days studied']],rkb)}</select></div><div><label>School class</label><select onchange="rkc=this.value;render()">${opts([['','All'],...[6,7,8,9,10].map(c=>[''+c,''+c])],rkc)}</select></div>
+ ${rkp=='day'?inp('rkd','Date','date',rkd).replace('<input','<input onchange="rkd=this.value;render()"'):''}${rkp=='custom'?inp('rkf','From','date',rkf||t).replace('<input','<input onchange="rkf=this.value;render()"')+inp('rkt','To','date',rkt||t).replace('<input','<input onchange="rkt=this.value;render()"'):''}</div></div>
+ <div class="card flush"><div id="rep" class="cl">${rkTable(R,f,t)}</div></div>
+ <button class="b pdf" onclick="dlPdf('${pfn('Ranking',f,t)}')">Download PDF</button> <button class="b wa" onclick="dlPdf('${pfn('Ranking',f,t)}')">Share on WhatsApp</button><p id="pdfmsg" class="mut"></p>`};
+const DN=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+function hifzRows(s){const dl=days(S.hz[s.id]),lastD=dl.length?dl[dl.length-1]:'',t=rt||(lastD>today()?lastD:today()),f0=rf||days(S.hz[s.id])[0]||t,f=f0<addDays(t,-61)?addDays(t,-61):f0,R=[];let tp=0,tz=0,any=0;
+ for(let d=f;d<=t;d=addDays(d,1)){const w=new Date(d+'T00:00:00Z').getUTCDay(),r=(S.hz[s.id]||{})[d]||{},mr=(s.mr||[]).filter(m=>m.d==d).reduce((a,m)=>a+(+m.a||0),0),mzL=r.manzil||[],has=r.sabaq||r.pg||r.jz||mr||mzL.length;
+  if(w==0&&!has)continue;const dd=d.slice(8)+'-'+d.slice(5,7)+'-'+d.slice(0,4),ds=d.slice(8)+'-'+d.slice(5,7);
+  if(w==5&&!has){R.push({lv:1,dd,ds,dn:'Fri',t:`${dd} Fri: Friday – Leave`});continue}
+  any=1;const pgd=r.pg||(r.sabaq?estPg(ayN(r.sabaq)):0);tp+=pgd;tz+=mzL.length*0.5;
+  const sn=[r.sabaq?lesTxt(r.sabaq)+' ('+ayN(r.sabaq)+' ayah'+(pgd?', '+pgTxt(pgd):'')+')':(r.pg?r.pg+' pages':''),mr?'Marhala '+mhFmt(mr):'',(r.jzn&&r.jzn.length)?'Juz '+r.jzn.join(', ')+' cleared':(r.jz?r.jz+' juz cleared':'')].filter(Boolean),
+   sq=r.sabaq?sabqiRange(s.id,d,r.sabaq.juz):null,sb=(sq&&r.sbqOk)?sabqiTxt(sq):'-',
+   mz=tz>0?mhFmt(tz):'-',mzd=mzL.map(m=>'+½ J'+m.juz+' '+(m.half=='2nd half'?'2nd':'1st')).join(', ');
+  R.push({dd,ds,dn:DN[w],sn,sb,mz,mzd,t:`${dd} ${DN[w]}: New sabaq ${sn.join('; ')||'-'} | Sabqi ${sb} | Manzil ${mz}`})}
+ if(any)R.push({tot:1,t:`Total: New sabaq ${juzTxt(tp)} | Manzil ${mhFmt(tz)}`,sn:juzTxt(tp),mz:mhFmt(tz)});
+ return R}
+
+
+const hf=n=>n%1?(Math.floor(n)||'')+'½':String(n);
+const sessOf=(cat,d)=>{const o=(S.at[cat]||{})[d];return o?(o._s||'ap'):''};
+const attOf=(cat,d,id)=>{const o=(S.at[cat]||{})[d];if(!o)return{};const ss=o._s||'ap';return{am:ss.includes('a')?o[id]:undefined,pm:ss.includes('p')?(o._s?o['pm_'+id]:(o['pm_'+id]||o[id])):undefined}};
+const attStat=(cat,id,f)=>{let n=0,a=0;days(S.at[cat]).filter(f).forEach(d=>{const ss=sessOf(cat,d),x=attOf(cat,d,id);if(!ss)return;n+=1;if(x.am=='A')a+=.5;if(x.pm=='A')a+=.5});return{p:n-a,n}};
+const mRange=()=>{const m=/^\d{4}-\d{2}$/.test(rm)?rm:today().slice(0,7);return[m+'-01',new Date(Date.UTC(+m.slice(0,4),+m.slice(5,7),0)).toISOString().slice(0,10)]};
+function monthRows(s){const[f,t]=mRange(),R=[];let tp=0,tz=0,lastD='';
+ const lb=v=>v=='A'?'Absent':'Present';
+ for(let d=f;d<=t;d=addDays(d,1)){const r=(S.hz[s.id]||{})[d]||{},mr=(s.mr||[]).some(m=>m.d==d),x=attOf(s.cat,d,s.id);if(r.sabaq||r.pg||r.jz||mr||(r.manzil||[]).length||x.am||x.pm)lastD=d}
+ const over=t<today();
+ for(let d=f;d<=t;d=addDays(d,1)){const w=new Date(d+'T00:00:00Z').getUTCDay(),r=(S.hz[s.id]||{})[d]||{},mr=(s.mr||[]).filter(m=>m.d==d).reduce((a,m)=>a+(+m.a||0),0),mzL=r.manzil||[],has=r.sabaq||r.pg||r.jz||mr||mzL.length,dn=DN[w],dd=(+d.slice(8))+'\u2009-\u2009'+(+d.slice(5,7))+'\u2009-\u2009'+d.slice(2,4);
+  const x=attOf(s.cat,d,s.id);let am=x.am,pm=x.pm;if(!am&&!pm&&has&&!sessOf(s.cat,d)){am=pm='P'}
+  const ab=am=='A'||pm=='A',at=am&&pm&&am==pm?lb(am):[am?'AM '+lb(am):'',pm?'PM '+lb(pm):''].filter(Boolean).join(' / ');
+  if(!has){const lvT=w==5?'Friday – Leave':'Leave',showLv=w==5||over||d<lastD;if(ab){R.push({dd,dn,e:1,ab:1,at,am,pm,t:`${dd} ${dn}: ${at}`})}else if((am=='P'||pm=='P')&&w!=5){R.push({dd,dn,e:1,pr:1,at,am,pm,t:`${dd} ${dn}: ${at}`})}else if(showLv){R.push({dd,dn,e:1,lv:1,lvT,t:`${dd} ${dn}: ${lvT}`})}else{R.push({dd,dn,e:1,bl:1,t:''})}continue}
+  const pgd=r.pg||(r.sabaq?estPg(ayN(r.sabaq)):0);tp+=pgd;tz+=mzL.length*0.5+mr;
+  const sk=[r.sabaq?lesTxt(r.sabaq)+' ('+ayN(r.sabaq)+' ayah'+(pgd?', '+pgTxt(pgd):'')+')':(r.pg?r.pg+' pages':''),(r.jzn&&r.jzn.length)?'Juz '+r.jzn.join(', ')+' cleared':(r.jz?r.jz+' juz cleared':'')].filter(Boolean),
+   sq=r.sabaq?sabqiRange(s.id,d,r.sabaq.juz):null,ms=(sq&&r.sbqOk)?sabqiTxt(sq):'',
+   th=[...mzL.map(m=>'Juz '+m.juz+' – '+(m.half=='2nd half'?'2nd':'1st')+' half'),mr?'Marhala '+mhFmt(mr):''].filter(Boolean);
+  R.push({dd,dn,sk,ms,th,at,ab,am,pm,t:`${dd} ${dn}: ${at?at+' | ':''}Sabk ${sk.join('; ')||'-'} | Maa Sabk ${ms||'-'} | Thakraar ${th.join(', ')||'-'}`})}
+ let ap=0,an=0;R.forEach(x=>{[x.am,x.pm].forEach(v=>{if(v=='P'){ap+=.5;an+=.5}else if(v=='A')an+=.5})});{const st=attStat(s.cat,s.id,d=>d>=f&&d<=t);ap=st.p;an=st.n}R.p=ap;R.n=an;
+ R.push({tot:1,att:hf(ap),pct:an?Math.round(ap/an*100):null,sk:juzTxt(tp),th:tz?mhFmt(tz):'-',t:`Total: Sabk ${juzTxt(tp)} | Thakraar ${tz?mhFmt(tz):'-'}`});
+ return R}
+
+function build(s){const[mf,mt]=mRange(),inR=d=>rcat=='Hifz'?(d>=mf&&d<=mt):((!rf||d>=rf)&&(!rt||d<=rt));const L=[`Report: ${s.name} (Adm ${s.adm})`,`Period: ${rf||'start'} to ${rt||'today'}`,'',`Section: ${s.cat=='Hafiz'?'Hafiz (revision)':s.cat}`,`School: ${s.school||'-'}, Class ${clsOf(s)||'-'}`,`Parent: ${s.parent||'-'} (${s.phone||'-'})`,`Ustad: ${s.ustad||'-'}${s.uphone?' ('+s.uphone+')':''}`,...(rcat=='School'?[]:[`Juz: ${jzN(s)} juz (${Math.round(totPg(s)*100)/100} pages)`]),''];
+ const hdr=()=>{L.length=0;L.push('Darul Hikma Hifz Quran College',`Name: ${s.name}`,`School: ${s.school||'-'}`,`Class: ${clsOf(s)||'-'}`,`Juz studied: ${jzN(s)} juz`,rcat=='Hifz'?`Monthly report: ${MN[+mf.slice(5,7)-1]} ${mf.slice(0,4)}`:`Period: ${rf||'start'} to ${rt||'today'}`,'')};
+ const mkL=()=>{const M=S.mk.filter(m=>m.sid==s.id&&(!m.d||inR(m.d))).sort((a,b)=>a.ex<b.ex?-1:a.ex>b.ex?1:0);if(!M.length)return['School marks: none'];const t=M.reduce((a,m)=>a+m.mk,0),x=M.reduce((a,m)=>a+m.mx,0);return['School marks:',...M.map(m=>`${m.d||''} ${m.ex} – ${m.sb}: ${m.mk}/${m.mx}`),`Total: ${t}/${x} (${x?Math.round(t*100/x):0}%)`]};
+ const attC=cat=>{const a=attStat(cat,s.id,inR);return `Attendance: ${hf(a.p)} present, ${hf(a.n-a.p)} absent`};
+ if(rcat=='Hifz'&&s.cat=='Hafiz'){hdr();days(S.hz[s.id]).filter(inR).forEach(d=>{const r=S.hz[s.id][d];if((r.rev||[]).length)L.push(`${d}: Revision Juz ${r.rev.join(', ')}`)});L.push('',attC('Hafiz'))}
+ else if(rcat=='Hifz'){hdr();monthRows(s).filter(x=>!x.e||x.lv||x.ab).forEach(x=>L.push(x.t));L.push('',attC(s.cat))}
+ else if(rcat=='Dars'){days(S.dr[s.id]).filter(inR).forEach(d=>S.dr[s.id][d].forEach(e=>L.push(`${d}: ${e.kb} ${e.pg} – ${e.gr}`)));L.push('',attC('Dars'))}
+ else{L.push(...mkL());L.push('',attC(s.cat))}
+ return L}
+/* table reports */
+function tblBody(s,title,heads,widths,rows,att){return `<div class="crh"><div class="crb"><b>DARUL HIKMA HIFZ QURAN COLLEGE</b><span>${esc(title)}</span><em>STUDENT PROGRESS REPORT</em></div></div><div class="crs"><b>${esc(s.name)}</b><span>Class ${esc(clsOf(s))||'-'} · ${esc(s.school)||'-'}</span><span class="jz">Juz studied: ${jzN(s)} juz</span></div><div class="crw"><table class="crt" style="font-size:11px"><colgroup>${widths.map(w=>`<col style="width:${w}%">`).join('')}</colgroup><thead><tr>${heads.map((h,i)=>`<th class="${['hd','hs','hm','ht'][i%4]}">${h}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map(c=>`<td style="padding:7px 4px">${esc(String(c))}</td>`).join('')}</tr>`).join('')||`<tr><td colspan="${heads.length}" style="padding:14px">No entries</td></tr>`}</tbody></table></div>${att?`<div class="cra"><span class="pl gr">Attendance: ${hf(att.p)} present</span><span class="pl rd">${hf(att.n-att.p)} absent</span></div>`:''}`}
+const darsRows=(s,inR)=>days(S.dr[s.id]).filter(inR).flatMap(d=>S.dr[s.id][d].map(e=>[d,e.kb,e.pg||'-',e.gr]));
+async function pagePdf(body,name){const w=document.createElement('div');w.style.cssText='position:fixed;left:-9999px;top:0;width:360px';w.innerHTML='<div id="rep" class="cl">'+body+'</div>';document.body.appendChild(w);try{await dlPdf(name)}finally{w.remove()}}
+function examPdf(f){const s=stu(sid),M=S.mk.filter(m=>m.sid==s.id&&(!f||m.ex==f)),T=M.reduce((a,m)=>a+m.mk,0),X=M.reduce((a,m)=>a+m.mx,0);
+ const rows=[...M].sort((a,b)=>FAS.indexOf(a.ex)-FAS.indexOf(b.ex)).map(m=>[f?m.sb:m.ex+' – '+m.sb,m.mk,m.mx,(m.mx?Math.round(m.mk*100/m.mx):0)+'%']);rows.push(['TOTAL',T,X,(X?Math.round(T*100/X):0)+'%']);
+ pagePdf(tblBody(s,(f||'All exams')+' – School result',['Subject','Mark','Out of','%'],[46,18,18,18],rows),pfn(s.name,f||'All_results'))}
+function darsPdf(){const s=stu(sid);pagePdf(tblBody(s,'Dars report',['Date','Kitab','Note','Grade'],[24,28,26,22],darsRows(s,()=>true),attStat('Dars',s.id,()=>true)),pfn(s.name,'Dars'))}
+function waDars(){const s=stu(sid);let n=(s.phone||'').replace(/\D/g,'');if(!n)return alert('No parent number saved');if(n.length==10)n='91'+n;window.open('https://wa.me/'+n,'_blank')}
+function repBox(){const s=stu(rsid),L=build(s),ln=l=>esc(l)||'&nbsp;';let body;
+ if(rcat=='Hifz'&&s.cat!='Hafiz'){const[f]=mRange(),R=monthRows(s);
+  const mk=v=>v=='A'?'<td class="at bad"><span class="bx">✗</span></td>':v=='P'?'<td class="at good"><span class="bx">✓</span></td>':'<td class="at"></td>';
+  const dc=x=>`<td class="dt"><b>${x.dd}</b> <i>${x.dn}</i></td>`,cp=(c,h)=>`<div class="cp ${c}">${h}</div>`,nh=t=>esc(t).replace(/-/g,'\u2011');
+  const rows=R.map(x=>x.tot?`<tr class="tt"><td>Total</td><td colspan="2">${x.pct==null?'':`<span class="pl bl">${x.pct}%</span>`}</td><td><span class="pl or">${esc(x.sk)}</span></td><td></td><td><span class="pl pu">${esc(x.th)}</span></td></tr>`:x.lv?`<tr class="lv">${dc(x)}<td colspan="5" class="lvt">🍃 ${x.lvT}</td></tr>`:x.e?`<tr>${dc(x)}${mk(x.am)}${mk(x.pm)}<td></td><td></td><td></td></tr>`:`<tr>${dc(x)}${mk(x.am)}${mk(x.pm)}<td>${cp('sb',x.sk.map(nh).join('<br>')||'-')}</td><td>${cp('ms',nh(x.ms)||'-')}</td><td>${cp('th',x.th.map(esc).join('<br>')||'-')}</td></tr>`).join('');
+  body=`<div class="crh"><div class="crb"><b>DARUL HIKMA HIFZ QURAN COLLEGE</b><span>MONTHLY REPORT · ${MN[+f.slice(5,7)-1]} ${f.slice(0,4)}</span><em>STUDENT PROGRESS REPORT</em></div></div><div class="crs"><b>${esc(s.name)}</b><span>Class ${esc(clsOf(s))||'-'} · ${esc(s.school)||'-'}</span><span class="jz">Juz studied: ${jzN(s)} juz</span></div><div class="crw"><table class="crt"><colgroup><col style="width:19%"><col style="width:9%"><col style="width:9%"><col style="width:25%"><col style="width:19%"><col style="width:19%"></colgroup><thead><tr><th rowspan="2" class="hd">Date</th><th colspan="2" class="ha">Attendance</th><th rowspan="2" class="hs">Sabk</th><th rowspan="2" class="hm">Maa Sabk</th><th rowspan="2" class="ht">Thakraar</th></tr><tr><th class="ha sh">AM</th><th class="ha sh">PM</th></tr></thead><tbody>${rows}</tbody></table></div><div class="cra"><span class="pl gr">Attendance: ${hf(R.p)} present</span><span class="pl rd">${hf(R.n-R.p)} absent</span></div>`;
+  return `<div class="card flush"><div id="rep" class="cl">${body}</div><div style="padding:0 14px 14px"><button class="b pdf" onclick="dlPdf('${pfn(s.name,rcat,rm||today().slice(0,7))}')">Download PDF</button> <button class="b wa" onclick="wa()">WhatsApp parent</button><p id="pdfmsg" class="mut"></p></div></div>`}
+ if(rcat=='School'){const inR=d=>(!rf||d>=rf)&&(!rt||d<=rt),M=S.mk.filter(m=>m.sid==s.id&&(!m.d||inR(m.d))).sort((a,b)=>a.ex<b.ex?-1:a.ex>b.ex?1:0);
+  const pc=(a,b)=>b?Math.round(a*100/b):0,cl=p=>p>=75?'g':p>=50?'a':'r';let cur=null,rows='';
+  M.forEach(m=>{const key=m.ex+'|'+(m.d||'');if(key!=cur){cur=key;rows+=`<tr class="eh"><td colspan="3">${esc(m.ex)}${m.d?` <i>${esc(m.d)}</i>`:''}</td></tr>`}const p=pc(m.mk,m.mx);rows+=`<tr><td class="sj">${esc(m.sb)}</td><td><b>${m.mk}</b> / ${m.mx}</td><td><span class="mp ${cl(p)}">${p}%</span></td></tr>`});
+  if(!M.length)rows='<tr><td colspan="3" style="padding:14px;color:#6c7973">No school marks added yet</td></tr>';
+  const T=M.reduce((a,m)=>a+m.mk,0),X=M.reduce((a,m)=>a+m.mx,0),at=attStat(s.cat,s.id,inR);
+  body=`<div class="crh"><div class="crb"><b>DARUL HIKMA HIFZ QURAN COLLEGE</b><span>SCHOOL REPORT · ${esc(rf||'start')} to ${esc(rt||'today')}</span><em>MARKS &amp; ATTENDANCE</em></div></div><div class="crs"><b>${esc(s.name)}</b><span>Class ${esc(clsOf(s))||'-'} · ${esc(s.school)||'-'}</span><span class="jz">Parent: ${esc(s.parent)||'-'}</span></div><div class="crw"><table class="crt"><colgroup><col style="width:50%"><col style="width:28%"><col style="width:22%"></colgroup><thead><tr><th class="hd">Subject</th><th class="hs">Marks</th><th class="ht">%</th></tr></thead><tbody>${rows}${M.length?`<tr class="tt"><td>Total</td><td>${T} / ${X}</td><td><span class="pl bl">${pc(T,X)}%</span></td></tr>`:''}</tbody></table></div><div class="cra"><span class="pl gr">Attendance: ${hf(at.p)} present</span><span class="pl rd">${hf(at.n-at.p)} absent</span></div>`;
+  return `<div class="card flush"><div id="rep" class="cl">${body}</div><div style="padding:0 14px 14px"><button class="b pdf" onclick="dlPdf('${pfn(s.name,rcat,rm||today().slice(0,7))}')">Download PDF</button> <button class="b wa" onclick="wa()">WhatsApp parent</button><p id="pdfmsg" class="mut"></p></div></div>`}
+ {const[mf,mt]=mRange(),hz=rcat=='Hifz',inR=d=>hz?(d>=mf&&d<=mt):((!rf||d>=rf)&&(!rt||d<=rt));
+ body=hz?tblBody(s,'MONTHLY REPORT · '+MN[+mf.slice(5,7)-1]+' '+mf.slice(0,4),['Date','Revision Juz'],[40,60],days(S.hz[s.id]).filter(inR).filter(d=>(S.hz[s.id][d].rev||[]).length).map(d=>[d,S.hz[s.id][d].rev.join(', ')]),attStat('Hafiz',s.id,inR))
+ :tblBody(s,'DARS REPORT · '+(rf||'start')+' to '+(rt||'today'),['Date','Kitab','Note','Grade'],[24,28,26,22],darsRows(s,inR),attStat('Dars',s.id,inR))}
+ return `<div class="card flush"><div id="rep" class="cl">${body}</div><div style="padding:0 14px 14px"><button class="b pdf" onclick="dlPdf('${pfn(s.name,rcat,rm||today().slice(0,7))}')">Download PDF</button> <button class="b wa" onclick="wa()">WhatsApp parent</button><p id="pdfmsg" class="mut"></p></div></div>`}
+const pfn=(...a)=>a.filter(Boolean).join('_').replace(/[^\w.-]+/g,'_')+'.pdf';
+async function mkPdf(el){
+ const W=el.offsetWidth,H=el.scrollHeight;
+ const css=[...document.querySelectorAll('style')].map(x=>x.textContent).join('\n');
+ const w=document.createElement('div');w.setAttribute('xmlns','http://www.w3.org/1999/xhtml');
+ w.style.cssText='width:'+W+'px;background:#fff;font-family:'+getComputedStyle(document.body).fontFamily.replace(/"/g,"'");
+ const st=document.createElement('style');st.textContent=css;w.appendChild(st);w.appendChild(el.cloneNode(true));
+ const svg='<svg xmlns="http://www.w3.org/2000/svg" width="'+W+'" height="'+H+'"><foreignObject x="0" y="0" width="100%" height="100%">'+new XMLSerializer().serializeToString(w)+'</foreignObject></svg>';
+ const img=new Image();await new Promise((ok,no)=>{img.onload=ok;img.onerror=no;img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)});
+ const k=Math.min(4.5,14000/H,Math.sqrt(40e6/(W*H))),cv=document.createElement('canvas');cv.width=Math.round(W*k);cv.height=Math.round(H*k);
+ const cx=cv.getContext('2d');cx.fillStyle='#fff';cx.fillRect(0,0,cv.width,cv.height);cx.drawImage(img,0,0,cv.width,cv.height);
+ window.repImg=cv.toDataURL('image/jpeg',.92);
+ const PW=595,PH=842,M=20,cw=555,sc=cw/W,ph=Math.floor((PH-2*M)/sc*k),jp=[];
+ /* cut at the cleanest horizontal line (fewest colour changes), found from the picture itself */
+ const cutAt=(y)=>{const from=y+Math.floor(ph*.55),n=Math.min(ph-Math.floor(ph*.55),cv.height-from);if(n<=0)return ph;const w=cv.width,d=cx.getImageData(0,from,w,n).data,sc2=[];let mn=1e9;
+  for(let r=0;r<n;r++){let c=0,o=r*w*4;for(let x=1;x<w;x++){const i=o+x*4,j=i-4;if(Math.abs(d[i]-d[j])>14||Math.abs(d[i+1]-d[j+1])>14||Math.abs(d[i+2]-d[j+2])>14)c++}sc2.push(c);if(c<mn)mn=c}
+  for(let r=n-1;r>=0;r--)if(sc2[r]<=mn+3)return from+r-y;return ph};
+ for(let y=0,h;y<cv.height;y+=h){h=cv.height-y;if(h>ph)h=cutAt(y);const t=document.createElement('canvas');t.width=cv.width;t.height=h;const tx=t.getContext('2d');tx.fillStyle='#fff';tx.fillRect(0,0,t.width,h);tx.drawImage(cv,0,y,cv.width,h,0,0,cv.width,h);const b=atob(t.toDataURL('image/jpeg',.95).split(',')[1]),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);jp.push({u,w:t.width,h,pw:cw,ph:h/k*sc})}
+ const enc=x=>new TextEncoder().encode(x),parts=[],off=[];let len=0;
+ const put=x=>{const u=typeof x=='string'?enc(x):x;parts.push(u);len+=u.length};
+ const obj=(n,body)=>{off[n]=len;put(n+' 0 obj\n'+body+'\nendobj\n')};
+ put('%PDF-1.4\n');const N=jp.length;
+ obj(1,'<< /Type /Catalog /Pages 2 0 R >>');obj(2,'<< /Type /Pages /Kids ['+jp.map((_,i)=>(3+3*i)+' 0 R').join(' ')+'] /Count '+N+' >>');
+ jp.forEach((j,i)=>{const p=3+3*i,cs='q '+j.pw.toFixed(2)+' 0 0 '+j.ph.toFixed(2)+' '+((PW-cw)/2).toFixed(2)+' '+(PH-M-j.ph).toFixed(2)+' cm /Im0 Do Q';
+  obj(p,'<< /Type /Page /Parent 2 0 R /MediaBox [0 0 '+PW+' '+PH+'] /Resources << /XObject << /Im0 '+(p+2)+' 0 R >> >> /Contents '+(p+1)+' 0 R >>');
+  obj(p+1,'<< /Length '+cs.length+' >>\nstream\n'+cs+'\nendstream');
+  off[p+2]=len;put((p+2)+' 0 obj\n<< /Type /XObject /Subtype /Image /Width '+j.w+' /Height '+j.h+' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length '+j.u.length+' >>\nstream\n');put(j.u);put('\nendstream\nendobj\n')});
+ const total=3+3*N,xo=len;let x='xref\n0 '+total+'\n0000000000 65535 f \n';for(let n=1;n<total;n++)x+=String(off[n]).padStart(10,'0')+' 00000 n \n';
+ put(x+'trailer\n<< /Size '+total+' /Root 1 0 R >>\nstartxref\n'+xo+'\n%%EOF');
+ return new Blob(parts,{type:'application/pdf'})}
+async function dlPdf(name){const el=document.getElementById('rep'),m=document.getElementById('pdfmsg');if(!el)return;if(m)m.textContent='Preparing PDF…';
+ try{const blob=await mkPdf(el),f=new File([blob],name,{type:'application/pdf'});
+  
+  const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();
+  if(m)m.innerHTML='PDF downloaded. If not, <a href="'+u+'" download="'+name+'">tap here</a>.'}
+ catch(e){if(m)m.textContent='';window.print()}}
+function wa(){const s=stu(rsid);let n=(s.phone||'').replace(/\D/g,'');if(!n)return alert('No parent number saved');if(n.length==10)n='91'+n;
+ window.open('https://wa.me/'+n,'_blank')}
+
+/* STAFF */
+V.sf=()=>`<div class="card"><h3>Staff access</h3><p class="mut" style="line-height:1.6">To add or remove a staff login, open the Firebase Console &rarr; Authentication &rarr; Users, then use <b>Add user</b> (email + password). Staff can add and edit records; only the admin can delete students.</p></div>
+<div class="card t"><table>${S.staff.map((s,i)=>`<tr><td>${esc(s.n)}</td><td>${esc(s.u)}</td><td>${s.u=='admin'?'':`<button class="s d" onclick="delStaff(${i})">Remove</button>`}</td></tr>`).join('')}</table></div>`;
+function addStaff(){if(!v('fu').trim()||!v('fp'))return alert('Username and password required');if(S.staff.some(s=>s.u==v('fu')))return alert('Username taken');S.staff.push({n:v('fn')||v('fu'),u:v('fu'),p:v('fp')});save();render()}
+function delStaff(i){S.staff.splice(i,1);save();render()}
+render();
+</script>
+
+</body></html>
